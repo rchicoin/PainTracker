@@ -445,3 +445,10 @@ main { padding-bottom: 96px; }
 .btn-primary:hover:not(:disabled), .btn-small:hover:not(:disabled), .chip-on:hover { background: var(--accent-dark); }
 .btn-ghost:hover:not(:disabled) { border-color: var(--accent-line); background: var(--accent-soft); }
 :focus-visible { outline: 2px solid var(--accent-mid); outline-offset: 2px; }
+
+/* optional name in the greeting (saved only on this device) */
+.name-edit { border: none; background: none; padding: 0 4px; color: var(--accent-mid); font-size: 0.95rem; vertical-align: 1px; }
+.name-edit:hover:not(:disabled) { color: var(--accent); }
+.name-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.name-form .btn-small { margin-left: 0; }
+.name-input { width: 170px; margin: 0; }

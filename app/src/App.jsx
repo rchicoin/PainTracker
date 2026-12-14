@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { getDashboard, logEntry, resetDemo, savePrescription, setDemoClock } from './api.js'
+import { getDashboard, logEntry, resetDemo, saveName, savePrescription, setDemoClock } from './api.js'
 import DemoClock from './components/DemoClock.jsx'
 import MedicationCard from './components/MedicationCard.jsx'
 import MyStatus from './components/MyStatus.jsx'
@@ -42,6 +42,9 @@ export default function App() {
   const handleLog = (entry, onDone) => send(() => logEntry(entry), onDone)
   // R4: save the prescription; the engine uses the new limits from the next check on.
   const handlePrescription = (rx, onDone) => send(() => savePrescription(rx), onDone)
+  const handleName = (name, onDone) => send(() => saveName(name), onDone)
+  // "Edit" next to the medication line: open the My medication form (it scrolls itself into view).
+  const [medEditRequest, setMedEditRequest] = useState(0)
 
   async function send(call, onDone) {
     const before = dash
@@ -135,14 +138,17 @@ export default function App() {
             </div>
           )}
           {!dash && !dashError && <div className="card muted">Loading your dashboard…</div>}
-          <div ref={statusRef} className="scroll-anchor">{dash && <MyStatus data={dash} prev={prev} />}</div>
+          <div ref={statusRef} className="scroll-anchor">{dash && (
+            <MyStatus data={dash} prev={prev} busy={busy} onSaveName={handleName}
+              onEditMedication={() => setMedEditRequest((n) => n + 1)} />
+          )}</div>
 
           <div className="two-col-wide">
             <PainForm onLog={handleLog} busy={busy} />
             <div>
               <QuickActions onLog={handleLog} busy={busy} dash={dash} />
               <WalkTracker tracker={walkTracker} />
-              {dash && <MedicationCard patient={dash.patient} busy={busy} onSave={handlePrescription} />}
+              {dash && <MedicationCard patient={dash.patient} busy={busy} onSave={handlePrescription} editRequest={medEditRequest} />}
             </div>
           </div>
 

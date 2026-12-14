@@ -260,6 +260,18 @@ export async function savePrescription(b) {
     patient: { name: row.name, goal, drug, doseMg, minIntervalH, maxMg24h } }
 }
 
+// ---------- your name (optional; replaces "Sam" in the greeting, saved only on this device) ----------
+
+export async function saveName(raw) {
+  const name = String(raw ?? '').trim().replace(/\s+/g, ' ')
+  if (name.length < 1 || name.length > 30) throw new Error('Name must be 1 to 30 characters')
+  const db = load()
+  const rx = db.tables.prescription.find((r) => r.patientId === PATIENT_ID)
+  db.tables.prescription = [{ ...rx, name }]
+  save(db)
+  return { ok: true, message: `Nice to meet you, ${name.split(' ')[0]}! Your name is saved on this device only.`, warning: null }
+}
+
 // ---------- POST /demo-clock: { advanceMinutes } or { reset: true } (demo only, always labelled) ----------
 
 export async function setDemoClock(change) {

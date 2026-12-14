@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 // R4: "My medication". Shows the prescription the engine uses for every dose check, and lets the
 // patient enter it from their label. The engine validates and saves it; this card only collects input.
@@ -10,14 +10,23 @@ const FIELDS = [
   { key: 'goal', label: 'Pain goal (0–10)', type: 'number', min: 0, max: 10, step: 1 },
 ]
 
-export default function MedicationCard({ patient, busy, onSave }) {
+export default function MedicationCard({ patient, busy, onSave, editRequest = 0 }) {
   const [form, setForm] = useState(null) // null = not editing
-
-  if (!patient) return null
+  const cardRef = useRef(null)
 
   function startEdit() {
     setForm(Object.fromEntries(FIELDS.map((f) => [f.key, String(patient[f.key] ?? '')])))
   }
+
+  // "Edit" next to the medication line in the status card: open the form and scroll to it.
+  useEffect(() => {
+    if (!editRequest || !patient) return
+    startEdit()
+    cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editRequest])
+
+  if (!patient) return null
 
   function submit(e) {
     e.preventDefault()
@@ -28,7 +37,7 @@ export default function MedicationCard({ patient, busy, onSave }) {
   }
 
   return (
-    <section className="card">
+    <section className="card scroll-anchor" ref={cardRef}>
       <h3 className="section-label">My medication</h3>
 
       {!form && (

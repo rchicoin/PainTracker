@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { formatHours, formatTime } from '../format.js'
 import PainChart from './PainChart.jsx'
 import WhyCard from './WhyCard.jsx'
@@ -6,8 +7,9 @@ import WhyCard from './WhyCard.jsx'
 // "What we've noticed" and "Heads-ups" side by side.
 // `prev` is the dashboard before the latest log (or null). Anything that changed
 // since then is highlighted, so updates are easy to see in the demo.
-export default function MyStatus({ data, prev }) {
+export default function MyStatus({ data, prev, busy, onSaveName, onEditMedication }) {
   const { patient } = data
+  const [nameDraft, setNameDraft] = useState(null) // null = not editing
   const canDose = data.doseAllowedNow
   const before = prev ? tileMap(prev) : null
 
@@ -21,10 +23,40 @@ export default function MyStatus({ data, prev }) {
     <section className={`card status-card ${canDose ? 'edge-good' : 'edge-wait'}`}>
       <div className="card-head">
         <div>
-          <h2 className="card-title">Hi, {patient.name.split(' ')[0]}</h2>
+          {nameDraft === null ? (
+            <h2 className="card-title">
+              Hi, {patient.name.split(' ')[0]}{' '}
+              <button className="name-edit" disabled={busy} onClick={() => setNameDraft('')}
+                aria-label="Change the name in the greeting" title="Change your name">
+                ✎
+              </button>
+            </h2>
+          ) : (
+            <form
+              className="name-form"
+              onSubmit={(e) => {
+                e.preventDefault()
+                onSaveName(nameDraft, () => setNameDraft(null))
+              }}
+            >
+              <input
+                className="text-input name-input"
+                autoFocus
+                maxLength={30}
+                placeholder="Your first name"
+                aria-label="Your first name"
+                value={nameDraft}
+                onChange={(e) => setNameDraft(e.target.value)}
+                required
+              />
+              <button type="submit" className="btn-small" disabled={busy}>Save</button>
+              <button type="button" className="btn-ghost" onClick={() => setNameDraft(null)}>Cancel</button>
+            </form>
+          )}
           <p className="card-sub muted">
             {patient.drug} · {patient.doseMg} mg every {patient.minIntervalH} h as needed · max{' '}
-            {patient.maxMg24h} mg/24 h
+            {patient.maxMg24h} mg/24 h ·{' '}
+            <button className="link-btn" disabled={busy} onClick={onEditMedication}>Edit</button>
           </p>
         </div>
         <span className={`pill ${pill.cls}`}>{pill.text}</span>
