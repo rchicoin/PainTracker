@@ -104,22 +104,38 @@ export default function MyStatus({ data, prev, busy, onSaveName, onEditMedicatio
   )
 }
 
-// The number tiles, as plain strings so before/after can be compared.
+// The number tiles: a title (what it is), the value (the answer), and a short detail.
+// Values are plain strings so before/after can be compared.
 function tiles(d) {
   const backPassed = d.painLikelyBackAt && new Date(d.painLikelyBackAt) <= new Date(d.now)
+  const left = Math.max(0, d.mgMax24h - d.mgUsed24h)
   return [
     {
       key: 'pain',
-      value: String(d.painNow?.score ?? '—'),
-      label: `pain at ${formatTime(d.painNow?.at)}`,
-      sub: `goal ${d.patient.goal}`,
+      title: 'Pain now',
+      value: d.painNow ? `${d.painNow.score}/10` : '—',
+      detail: d.painNow ? `logged ${formatTime(d.painNow.at)} · goal ${d.patient.goal}` : `goal ${d.patient.goal}`,
     },
-    { key: 'next', value: d.doseAllowedNow ? 'Now' : formatTime(d.nextDoseAt), label: 'next dose allowed' },
-    backPassed
-      ? { key: 'back', value: 'Now', label: `pain likely back (since ${formatTime(d.painLikelyBackAt)})` }
-      : { key: 'back', value: formatTime(d.painLikelyBackAt), label: 'pain likely back' },
-    { key: 'mg', value: `${d.mgUsed24h} mg`, label: `used of ${d.mgMax24h} mg`, sub: 'last 24 h' },
-    { key: 'relief', value: formatHours(d.reliefHours), label: 'typical relief' },
+    {
+      key: 'next',
+      title: 'Next dose',
+      value: d.doseAllowedNow ? 'Allowed now' : formatTime(d.nextDoseAt),
+      detail: d.doseAllowedNow ? 'within your prescription' : 'earliest your prescription allows',
+    },
+    {
+      key: 'back',
+      title: 'Pain likely back',
+      value: !d.painLikelyBackAt ? '—' : backPassed ? 'Already back' : formatTime(d.painLikelyBackAt),
+      detail: !d.painLikelyBackAt ? 'after your next dose' : backPassed
+        ? `expected from ${formatTime(d.painLikelyBackAt)}` : 'predicted, after your last dose',
+    },
+    {
+      key: 'mg',
+      title: 'Last 24 hours',
+      value: `${d.mgUsed24h} of ${d.mgMax24h} mg`,
+      detail: left ? `${left} mg left in your daily max` : 'daily max reached',
+    },
+    { key: 'relief', title: 'Relief per dose', value: formatHours(d.reliefHours), detail: 'typical for you' },
   ]
 }
 
@@ -127,12 +143,12 @@ function tileMap(d) {
   return Object.fromEntries(tiles(d).map((t) => [t.key, t.value]))
 }
 
-function Tile({ value, label, sub, was }) {
+function Tile({ title, value, detail, was }) {
   return (
     <div className={`tile ${was ? 'tile-changed' : ''}`}>
+      <div className="tile-title">{title}</div>
       <div className="tile-value">{value}</div>
-      <div className="tile-label">{label}</div>
-      {sub && <div className="tile-label">({sub})</div>}
+      <div className="tile-label">{detail}</div>
       {was && <div className="tile-was">was {was}</div>}
     </div>
   )

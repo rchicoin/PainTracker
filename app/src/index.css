@@ -122,13 +122,14 @@ button:disabled { opacity: 0.55; cursor: default; }
 /* ---------- Number tiles ---------- */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 6px;
   margin-bottom: 14px;
 }
-.tile { background: var(--tile); border-radius: 4px; padding: 8px 8px 10px; }
-.tile-value { font-size: 1.05rem; font-weight: 700; }
-.tile-label { font-size: 0.74rem; color: var(--muted); }
+.tile { background: var(--tile); border-radius: 6px; padding: 10px 10px 12px; }
+.tile-title { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-mid); margin-bottom: 4px; }
+.tile-value { font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
+.tile-label { font-size: 0.74rem; color: var(--muted); margin-top: 3px; }
 
 /* ---------- Chart ---------- */
 .chart { margin: 0 0 16px; }
