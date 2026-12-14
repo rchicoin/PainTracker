@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { formatTime } from '../format.js'
 
-// Last-24 h pain chart: deep violet line = pain, dashed dark grey = your goal, light purple lines = doses,
-// grey marks at the bottom = walks, dashed orange = expected pain after the last dose
+// Last-24 h pain chart: deep violet line = pain, dashed red = your goal, light purple lines = doses,
+// navy marks at the bottom = walks, dashed blue = expected pain after the last dose, lavender = above goal
 // (R5 `forecast` from the engine; can reach past now). Colours live in index.css (:root).
 // Drawn in a 0–100 box stretched to fit; strokes stay crisp with non-scaling-stroke.
 
@@ -135,7 +135,7 @@ export default function PainChart({ now, chart, doses, walks, goal, prev, foreca
 const LEGEND = [
   { swatch: <polyline points="0,8 7,3 14,6 24,2" className="c-pain" />, label: 'Your pain', text: 'Each point is a pain score you logged (0 at the bottom, 10 at the top).' },
   { swatch: <line x1="0" x2="24" y1="5" y2="5" className="c-goal" />, label: 'Your comfort goal', text: 'The pain level you aim to stay at or below.', goal: true },
-  { swatch: <rect x="0" y="0" width="24" height="10" className="c-zone" />, label: 'Shaded area', text: 'Pain above your goal. Time spent here is time pain is not under control.' },
+  { swatch: <rect x="0.5" y="0.5" width="23" height="9" className="c-zone legend-zone" />, label: 'Shaded area', text: 'Pain above your goal. Time spent here is time pain is not under control.' },
   { swatch: <line x1="12" x2="12" y1="0" y2="10" className="c-dose" />, label: 'Doses', text: 'When you took your as-needed medication.' },
   { swatch: <polyline points="0,3 8,8 16,8 24,2" className="c-forecast" />, label: 'Expected pain', text: 'What PainTracker expects after your last dose. A forecast, not a measurement.' },
   { swatch: <line x1="12" x2="12" y1="4" y2="10" className="c-walk" />, label: 'Walks', text: 'Short marks along the bottom show when you walked.' },

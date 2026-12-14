@@ -11,14 +11,14 @@
   --accent-mid: #8b5fc9;   /* highlights, focus */
   --accent-line: #d6c3ee;  /* soft borders */
   --accent-soft: #efe6fa;  /* soft backgrounds */
-  /* chart: three data colours chosen to stay distinct for colour-blind viewers (validated as a set);
-     reference marks (goal, walks) are neutral and told apart by shape and position */
+  /* chart: only red, blue and purple shades; pain, doses, forecast and goal validated as a
+     colour-blind-safe set; walks are told apart by shape and position (ticks along the bottom) */
   --pain: #5a2fb0;         /* pain line (deep violet) */
-  --forecast: #eb6834;     /* expected pain after the last dose (orange, dashed) */
+  --forecast: #1d6fb8;     /* expected pain after the last dose (blue, dashed) */
   --dose: #c06ee8;         /* dose lines (light orchid purple) */
-  --goal-line: #3a2d4a;    /* comfort goal (dark grey, dashed) */
-  --walk: #665b74;         /* walk ticks (grey) */
-  --zone: #fce6ee;         /* above-goal zone (light pink) */
+  --goal-line: #c0392b;    /* comfort goal (red, dashed) */
+  --walk: #1e3a6e;         /* walk ticks (navy) */
+  --zone: #e8dcf8;         /* above-goal zone (pale lavender) */
   --good: #1d6fb8;         /* positive: dose allowed, pain back later (blue; pairs with red for colour-blind viewers) */
   --good-soft: #e3eefa;
   --wait: var(--accent);
@@ -154,6 +154,7 @@ button:disabled { opacity: 0.55; cursor: default; }
 .chart-legend { list-style: none; margin: 8px 12px 0; padding: 0; display: grid; gap: 8px; font-size: 0.85rem; }
 .chart-legend li { display: flex; gap: 10px; align-items: flex-start; }
 .legend-swatch { flex: none; width: 28px; height: 14px; margin-top: 3px; overflow: visible; }
+.legend-zone { stroke: var(--accent-line); stroke-width: 1; }
 
 .chart-goal-label {
   position: absolute;
