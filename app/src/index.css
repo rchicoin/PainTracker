@@ -7,10 +7,14 @@
   --border: #e1e4e8;
   --accent: #5b1f7a;       /* banner + buttons (purple, from the mockup) */
   --accent-soft: #f2eaf7;
-  --pain: #1f5f8b;         /* chart line */
-  --dose: #b57ad6;         /* dose lines */
-  --goal: #2e7d4f;         /* goal line */
-  --zone: #f8eeee;         /* above-goal zone */
+  /* chart: three data colours chosen to stay distinct for colour-blind viewers (validated as a set);
+     reference marks (goal, walks) are neutral and told apart by shape and position */
+  --pain: #2a78d6;         /* pain line (blue) */
+  --forecast: #eb6834;     /* expected pain after the last dose (orange, dashed) */
+  --dose: #1baf7a;         /* dose lines (aqua) */
+  --goal-line: #3d4249;    /* comfort goal (dark grey, dashed) */
+  --walk: #5d6470;         /* walk ticks (grey) */
+  --zone: #fde8e6;         /* above-goal zone (light red) */
   --good: #1e7a46;
   --good-soft: #e5f4ea;
   --wait: #5b1f7a;
@@ -124,13 +128,13 @@ button:disabled { opacity: 0.55; cursor: default; }
 .chart-svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .chart-svg * { vector-effect: non-scaling-stroke; }
 .c-zone { fill: var(--zone); }
-.c-dose { stroke: var(--dose); stroke-width: 2; }
-.c-goal { stroke: var(--goal); stroke-width: 1.2; stroke-dasharray: 5 4; }
-.c-pain { fill: none; stroke: var(--pain); stroke-width: 2; stroke-linejoin: round; }
-.c-walk { stroke: var(--goal); stroke-width: 3; }
+.c-dose { stroke: var(--dose); stroke-width: 2.5; }
+.c-goal { stroke: var(--goal-line); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.c-pain { fill: none; stroke: var(--pain); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.c-walk { stroke: var(--walk); stroke-width: 4; }
 .c-cross { stroke: var(--muted); stroke-width: 1; opacity: 0.5; }
 /* R5: forecast (dashed, same blue as pain) + now marker */
-.c-forecast { fill: none; stroke: var(--pain); stroke-width: 2; stroke-dasharray: 4 4; stroke-linejoin: round; }
+.c-forecast { fill: none; stroke: var(--forecast); stroke-width: 2.5; stroke-dasharray: 5 4; stroke-linejoin: round; }
 .c-forecast-old { opacity: 0.3; }
 .c-now { stroke: var(--text); stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.6; }
 .chart-now-label { position: absolute; top: -16px; transform: translateX(-50%); font-size: 0.7rem; color: var(--muted); }
@@ -151,7 +155,8 @@ button:disabled { opacity: 0.55; cursor: default; }
   right: 0;
   transform: translateY(-110%);
   font-size: 0.75rem;
-  color: var(--muted);
+  font-weight: 600;
+  color: var(--goal-line);
   background: var(--zone);
   padding: 0 3px;
 }
@@ -378,16 +383,16 @@ button:disabled { opacity: 0.55; cursor: default; }
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #ffb020;
-  border: 2px solid #fff;
+  background: #fff;
+  border: 3px solid var(--pain);
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 0 rgba(255, 176, 32, 0.7);
+  box-shadow: 0 0 0 0 rgba(42, 120, 214, 0.6);
   animation: pulse 1.4s ease-out infinite;
   pointer-events: none;
 }
-@keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(255, 176, 32, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 176, 32, 0); } }
+@keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(42, 120, 214, 0); } 100% { box-shadow: 0 0 0 0 rgba(42, 120, 214, 0); } }
 
-.c-dose-new { stroke: #ffb020; stroke-width: 3; }
+.c-dose-new { stroke-width: 5; }
 
 .list li.is-new { background: #fff3d6; border-radius: 4px; padding: 2px 6px; margin-left: -6px; }
 .list li.is-new::after { content: ' NEW'; font-size: 0.68rem; font-weight: 700; color: var(--warn); }
