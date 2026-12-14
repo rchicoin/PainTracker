@@ -9,7 +9,7 @@ PainTracker is a patient web app that learns your personal pain pattern. It show
 
 | Your dashboard | Why this prediction | Log in a tap | Live updates |
 |---|---|---|---|
-| <img src="docs/screenshots/dashboard.png" width="200" alt="Dashboard: next dose, pain likely back, 24-hour pain chart, patterns"> | <img src="docs/screenshots/why-card.png" width="200" alt="Why card: evening 48 min sooner, physio 32 min sooner, personal pattern 14 min later"> | <img src="docs/screenshots/logging.png" width="200" alt="Pain slider, quick log buttons, auto walk tracking"> | <img src="docs/screenshots/live-update.png" width="200" alt="After logging pain 8, changed numbers and the new chart point are highlighted"> |
+| <img src="docs/screenshots/dashboard.png" width="200" alt="Dashboard: next dose, pain likely back, mg used of the daily max, and what causes pain to come back"> | <img src="docs/screenshots/why-card.png" width="200" alt="Why card: weather 24 min sooner, time of day 10 min later, no walk 7 min later; chart with the hour axis and the red forecast after now"> | <img src="docs/screenshots/logging.png" width="200" alt="Pain slider, quick log buttons, auto walk tracking"> | <img src="docs/screenshots/live-update.png" width="200" alt="After logging pain 8, the changed tiles are highlighted with their old values and PainTracker reports what it learned from the last dose"> |
 
 ---
 
@@ -30,7 +30,7 @@ Pain is individual and changes hour to hour. Prescriptions for “as needed” (
 - 🔔 **Heads-ups in the app:** pain likely back soon, daily max reached, physio coming up
 - 📈 **Live updates:** after every log, the dashboard refreshes and highlights what changed (new chart point, updated prediction, new heads-ups)
 - 🧠 **Learns from you:** when you log pain above your goal after a dose, it compares the real relief time with its prediction and adjusts your personal offset, e.g. "PainTracker learned from your last dose: relief lasted 3.0 h (predicted 2.8 h)."
-- 🕒 **Demo clock (for demos only):** skip ahead +30 min / +1 h to show learning without waiting hours; always labelled "Demo time" while active
+- 🕒 **Demo panel (for demos only):** skip ahead 30 min to 24 h to see heads-ups and learning without waiting (always labelled "demo time" while ahead), go back to real time, or **Reset demo** to start over
 
 PainTracker **never suggests anything outside your prescription**. Predictions only change *when* you get a heads-up. The dose interval and 24 h maximum are checked on every dose, and warns if a dose is too early.
 
