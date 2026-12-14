@@ -7,6 +7,8 @@ import { formatTime } from '../format.js'
 //   heads-ups without waiting hours. It only skips time; it doesn't simulate anything in between.
 // - back to real time, and reset the demo patient
 // Always clearly labelled; turns amber while the clock is ahead of real time.
+// Collapsible: the summary line stays visible (and amber, with the demo time) when closed.
+// Open/closed is remembered in this browser only (a convenience; works without storage too).
 const STEPS = [
   { min: 30, label: '30 min' },
   { min: 60, label: '1 hour' },
@@ -16,14 +18,35 @@ const STEPS = [
   { min: 1440, label: '24 hours' },
 ]
 
+const OPEN_KEY = 'paintracker-demo-panel-open'
+
+function readOpen() {
+  try {
+    return localStorage.getItem(OPEN_KEY) !== 'false'
+  } catch {
+    return true
+  }
+}
+
 export default function DemoClock({ dash, busy, onChange, onReset }) {
   const [step, setStep] = useState(60)
+  const [open, setOpen] = useState(readOpen)
+
+  function onToggle(e) {
+    const isOpen = e.currentTarget.open
+    setOpen(isOpen)
+    try {
+      localStorage.setItem(OPEN_KEY, String(isOpen))
+    } catch {
+      // storage blocked: the panel still opens and closes, it just isn't remembered
+    }
+  }
   const demo = dash?.demo
   const active = Boolean(demo?.active)
 
   return (
-    <section className={`demo-clock${active ? ' is-active' : ''}`} role="status" aria-label="Demo controls">
-      <div className="demo-clock-label">
+    <details className={`demo-clock${active ? ' is-active' : ''}`} open={open} onToggle={onToggle}>
+      <summary className="demo-clock-label">
         <strong>🕒 Demo</strong>
         <span className="small">
           {' '}· fictional patient, saved on this device
@@ -33,7 +56,7 @@ export default function DemoClock({ dash, busy, onChange, onReset }) {
             <> · updated {formatTime(dash.now)}</>
           ))}
         </span>
-      </div>
+      </summary>
       <p className="demo-clock-hint small muted">
         Skip ahead after a dose to see heads-ups and learning without waiting.
       </p>
@@ -59,7 +82,7 @@ export default function DemoClock({ dash, busy, onChange, onReset }) {
           Reset demo
         </button>
       </div>
-    </section>
+    </details>
   )
 }
 

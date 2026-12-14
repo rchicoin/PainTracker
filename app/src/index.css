@@ -61,24 +61,25 @@ button:disabled { opacity: 0.55; cursor: default; }
 .header h1 { margin: 0; font-size: 1.25rem; color: var(--accent-dark); }
 
 /* R3: demo clock bar (always labelled; amber while the clock is shifted) */
+/* Demo panel: a white card like the other modules, collapsible; amber while ahead of real time */
 .demo-clock {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-  border: 1px dashed var(--border);
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 8px 12px;
+  padding: 12px 18px;
   margin: 0 0 14px;
   font-size: 0.9rem;
 }
 .demo-clock.is-active { background: #fff3d6; border: 2px solid var(--warn); color: var(--warn); }
+.demo-clock-label { cursor: pointer; list-style: none; display: block; }
+.demo-clock-label::-webkit-details-marker { display: none; }
+.demo-clock-label::before { content: '▸'; color: var(--accent-mid); transition: transform 0.15s; display: inline-block; margin-right: 8px; }
+.demo-clock[open] > .demo-clock-label::before { transform: rotate(90deg); }
+.demo-clock.is-active .demo-clock-label::before { color: inherit; }
+.demo-clock-hint { margin: 8px 0 8px; }
+.demo-clock.is-active .demo-clock-hint { color: inherit; }
 .demo-clock-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
 .demo-clock-buttons .btn-small { margin-left: 0; }
-.demo-clock-label, .demo-clock-hint, .demo-clock-buttons { flex-basis: 100%; }
-.demo-clock-hint { margin: -4px 0 0; }
-.demo-clock.is-active .demo-clock-hint { color: inherit; }
 .demo-clock-select { min-height: 42px; padding: 0 10px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--text); font: inherit; }
 
 /* R4: My medication */
