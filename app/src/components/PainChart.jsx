@@ -173,17 +173,11 @@ export default function PainChart({ now, chart, doses, walks, goal, prev, foreca
         ))}
         <span className="axis-tick axis-now" style={{ left: `${x(now)}%` }}>now</span>
       </div>
-      {ahead ? (
+      {!ahead && forecast.length > 1 && (
         <p className="chart-forecast-note muted small">
-          Dashed red line after “now” = expected pain after your last dose (a forecast, not a measurement).
+          Your last dose has worn off, so there’s no forecast ahead right now. Log a dose to see your expected pain
+          for the next few hours.
         </p>
-      ) : (
-        forecast.length > 1 && (
-          <p className="chart-forecast-note muted small">
-            Your last dose has worn off, so there’s no forecast ahead right now. Log a dose to see your expected pain
-            for the next few hours.
-          </p>
-        )
       )}
       <ChartGuide goal={goal} />
     </div>
