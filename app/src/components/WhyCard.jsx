@@ -13,7 +13,7 @@ export default function WhyCard({ why, before }) {
     <div className="why">
       <h3 className="section-label">Why this prediction</h3>
       <p className="why-sub muted small">
-        What causes your pain to come back… (your last dose, compared with an average one)
+        What causes your pain to come back…
       </p>
       <p className="why-keys small muted">
         <span className="why-key">
