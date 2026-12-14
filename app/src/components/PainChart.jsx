@@ -126,6 +126,42 @@ export default function PainChart({ now, chart, doses, walks, goal, prev, foreca
           Dashed line after “now” = expected pain after your last dose (a forecast, not a measurement).
         </p>
       )}
+      <ChartGuide goal={goal} />
     </div>
+  )
+}
+
+// Legend swatches reuse the chart's own classes, so colours always match the chart.
+const LEGEND = [
+  { swatch: <polyline points="0,8 7,3 14,6 24,2" className="c-pain" />, label: 'Your pain', text: 'Each point is a pain score you logged (0 at the bottom, 10 at the top).' },
+  { swatch: <line x1="0" x2="24" y1="5" y2="5" className="c-goal" />, label: 'Your comfort goal', text: 'The pain level you aim to stay at or below.', goal: true },
+  { swatch: <rect x="0" y="0" width="24" height="10" className="c-zone" />, label: 'Shaded area', text: 'Pain above your goal. Time spent here is time pain is not under control.' },
+  { swatch: <line x1="12" x2="12" y1="0" y2="10" className="c-dose" />, label: 'Doses', text: 'When you took your as-needed medication.' },
+  { swatch: <polyline points="0,3 8,8 16,8 24,2" className="c-forecast" />, label: 'Expected pain', text: 'What PainTracker expects after your last dose. A forecast, not a measurement.' },
+  { swatch: <line x1="12" x2="12" y1="4" y2="10" className="c-walk" />, label: 'Walks', text: 'Short marks along the bottom show when you walked.' },
+]
+
+function ChartGuide({ goal }) {
+  return (
+    <details className="chart-guide">
+      <summary>How to read this chart</summary>
+      <ul className="chart-legend">
+        {LEGEND.map((item) => (
+          <li key={item.label}>
+            <svg viewBox="0 0 24 10" className="legend-swatch" aria-hidden="true">{item.swatch}</svg>
+            <span>
+              <strong>{item.label}</strong>
+              {item.goal ? ` (${goal}/10)` : ''}: {item.text}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="small">
+        <strong>Reading it:</strong> the chart covers the last 24 hours, oldest on the left. After a dose, pain usually
+        drops below the goal line, then climbs back up as the dose wears off. That gap between a dose and pain
+        rising above the goal is your <em>relief time</em>, which PainTracker learns to predict. Touch or hover over
+        the line to see an exact score and time.
+      </p>
+    </details>
   )
 }

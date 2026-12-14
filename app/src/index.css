@@ -136,6 +136,16 @@ button:disabled { opacity: 0.55; cursor: default; }
 .chart-now-label { position: absolute; top: -16px; transform: translateX(-50%); font-size: 0.7rem; color: var(--muted); }
 .chart-forecast-note { margin: 4px 24px 0; }
 
+/* "How to read this chart" (legend + explanation, collapsed by default) */
+.chart-guide { margin: 10px 0 0; border: 1px solid var(--border); border-radius: 8px; background: var(--tile); }
+.chart-guide summary { padding: 8px 12px; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+.chart-guide summary::marker { color: var(--accent); }
+.chart-guide[open] summary { border-bottom: 1px solid var(--border); }
+.chart-guide > p { margin: 8px 12px; }
+.chart-legend { list-style: none; margin: 8px 12px 0; padding: 0; display: grid; gap: 8px; font-size: 0.85rem; }
+.chart-legend li { display: flex; gap: 10px; align-items: flex-start; }
+.legend-swatch { flex: none; width: 28px; height: 14px; margin-top: 3px; overflow: visible; }
+
 .chart-goal-label {
   position: absolute;
   right: 0;
