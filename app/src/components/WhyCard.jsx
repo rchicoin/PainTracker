@@ -12,7 +12,15 @@ export default function WhyCard({ why, before }) {
   return (
     <div className="why">
       <h3 className="section-label">Why this prediction</h3>
-      <p className="why-sub muted small">Compared with an average dose, your pain is likely back…</p>
+      <p className="why-sub muted small">
+        Compared with an average dose, your pain is likely back…
+        <span className="why-key">
+          <span className="why-bar why-sooner" /> sooner
+        </span>
+        <span className="why-key">
+          <span className="why-bar why-later" /> later
+        </span>
+      </p>
       <ul className="why-list">
         {why.map((w) => {
           const sooner = w.minutes < 0

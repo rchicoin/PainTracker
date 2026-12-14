@@ -19,8 +19,8 @@
   --goal-line: #3a2d4a;    /* comfort goal (dark grey, dashed) */
   --walk: #665b74;         /* walk ticks (grey) */
   --zone: #fce6ee;         /* above-goal zone (light pink) */
-  --good: #1e7a46;
-  --good-soft: #e5f4ea;
+  --good: #1d6fb8;         /* positive: dose allowed, pain back later (blue; pairs with red for colour-blind viewers) */
+  --good-soft: #e3eefa;
   --wait: var(--accent);
   --warn: #8a4b00;
   --error: #a32020;
@@ -422,6 +422,8 @@ main { padding-bottom: 96px; }
 .why-bar { position: absolute; top: 0; height: 10px; border-radius: 3px; }
 .why-sooner { background: #c0504d; }
 .why-later { background: var(--good); }
+.why-key { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; white-space: nowrap; }
+.why-key .why-bar { position: static; display: inline-block; width: 14px; height: 8px; }
 .why-value { white-space: nowrap; font-weight: 600; font-size: 0.8rem; text-align: right; min-width: 92px; }
 .why-was { font-weight: 400; color: var(--accent); }
 @media (max-width: 420px) {
