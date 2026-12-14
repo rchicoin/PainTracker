@@ -40,7 +40,7 @@ export default function WhyCard({ why, before }) {
                 <span className="why-zero" />
               </span>
               <span className="why-value">
-                {w.minutes === 0 ? 'no effect' : `${Math.abs(w.minutes)} min ${sooner ? 'sooner' : 'later'}`}
+                {Math.abs(w.minutes) < 3 ? 'little effect' : `${Math.abs(w.minutes)} min ${sooner ? 'sooner' : 'later'}`}
                 {changed && was !== undefined && <span className="why-was"> (was {Math.abs(was)})</span>}
               </span>
             </li>

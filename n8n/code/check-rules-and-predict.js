@@ -207,20 +207,19 @@ function explainPrediction(weights, f, offsetHours, doseTime) {
     : hour >= 18 && hour < 22 ? "evening" : "night");
   const groups = [
     [timeLabel, ["hour_sin", "hour_cos", "evening"]],
-    [isNum(f.pain_at_dose) ? `Pain: ${f.pain_at_dose}/10 at dose` : null, ["pain_at_dose"]],
+    [isNum(f.pain_at_dose) ? `Pain: ${f.pain_at_dose}/10 at dose` : "Pain: not logged at dose", ["pain_at_dose"]],
     [f.walk_km_prev_3h > 0 ? `Walk: ${round(f.walk_km_prev_3h, 1)} km before` : "Walk: none before",
       ["walk_km_prev_3h", "walk_min_prev_3h", "steps_prev_3h"]],
-    [f.physio_next_2h ? "Physio: soon after" : null, ["physio_next_2h"]],
-    [isNum(f.hours_since_meal) ? `Meal: ${ago(f.hours_since_meal)} before` : null, ["hours_since_meal"]],
-    [isNum(f.hours_since_scheduled_med) ? `Daily med: ${ago(f.hours_since_scheduled_med)} before` : null,
-      ["hours_since_scheduled_med"]],
+    [f.physio_next_2h ? "Physio: soon after" : "Physio: none soon after", ["physio_next_2h"]],
+    [isNum(f.hours_since_meal) ? `Meal: ${ago(f.hours_since_meal)} before` : "Meal: none in 24 h", ["hours_since_meal"]],
+    [isNum(f.hours_since_scheduled_med) ? `Daily med: ${ago(f.hours_since_scheduled_med)} before`
+      : "Daily med: none in 24 h", ["hours_since_scheduled_med"]],
     ["Weather", ["pressure_change_6h", "temp_c", "precip_mm"]],
   ];
-  const items = groups.filter(([label]) => label)
+  // Every factor is listed (biggest effect first); the app shows tiny effects as "little effect".
+  const items = groups
     .map(([label, names]) => ({ label, minutes: Math.round(effect(names) * 60) }))
-    .filter((x) => Math.abs(x.minutes) >= 3)
-    .sort((a, b) => Math.abs(b.minutes) - Math.abs(a.minutes))
-    .slice(0, 4);
+    .sort((a, b) => Math.abs(b.minutes) - Math.abs(a.minutes));
   // (The personal offset is not listed here: it is a learned correction, not a cause.)
   return items;
 }
