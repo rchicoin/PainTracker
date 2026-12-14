@@ -274,7 +274,8 @@ button:disabled { opacity: 0.55; cursor: default; }
   color: var(--text);
   font-weight: 600;
 }
-.walk-row { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+/* same light purple box as the quick-log buttons above it */
+.walk-row { display: flex; align-items: center; gap: 8px; font-weight: 600; background: var(--tile); border-radius: 4px; min-height: 46px; padding: 4px 4px 4px 12px; }
 .walk-input { width: 68px; margin: 0; text-align: center; }
 .btn-small {
   min-height: 42px;
