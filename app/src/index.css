@@ -59,6 +59,8 @@ button:disabled { opacity: 0.55; cursor: default; }
   margin: 4px 0 14px;
 }
 .header h1 { margin: 0; font-size: 1.25rem; color: var(--accent-dark); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-logo { width: 32px; height: 32px; border-radius: 7px; flex: none; }
 
 /* R3: demo clock bar (always labelled; amber while the clock is shifted) */
 /* Demo panel: a white card like the other modules, collapsible; amber while ahead of real time */

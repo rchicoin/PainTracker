@@ -134,7 +134,10 @@ export default function App() {
 
       <div className="app">
         <header className="header">
-          <h1>PainTracker</h1>
+          <h1 className="brand">
+            <img src="/favicon.svg" alt="" className="brand-logo" width="32" height="32" />
+            PainTracker
+          </h1>
         </header>
 
         <DemoClock dash={dash} busy={busy} onChange={handleDemoClock} onReset={handleResetDemo} />
