@@ -1,23 +1,27 @@
 :root {
-  --bg: #f4f5f7;
+  /* purple theme: neutrals carry a faint purple tint; the accent comes in distinct shades */
+  --bg: #f6f2fb;           /* page */
   --card: #ffffff;
-  --tile: #f1f2f4;
-  --text: #1f2328;
-  --muted: #5d6470;
-  --border: #e1e4e8;
-  --accent: #5b1f7a;       /* banner + buttons (purple, from the mockup) */
-  --accent-soft: #f2eaf7;
+  --tile: #f1eaf9;         /* tiles, quick-log buttons */
+  --text: #241a30;
+  --muted: #665b74;
+  --border: #e2d6f0;
+  --accent-dark: #34114f;  /* banner, pop-up messages */
+  --accent: #5b2a8c;       /* buttons, headings */
+  --accent-mid: #8b5fc9;   /* highlights, focus */
+  --accent-line: #d6c3ee;  /* soft borders */
+  --accent-soft: #efe6fa;  /* soft backgrounds */
   /* chart: three data colours chosen to stay distinct for colour-blind viewers (validated as a set);
      reference marks (goal, walks) are neutral and told apart by shape and position */
-  --pain: #2a78d6;         /* pain line (blue) */
+  --pain: #7a3fc4;         /* pain line (purple) */
   --forecast: #eb6834;     /* expected pain after the last dose (orange, dashed) */
   --dose: #1baf7a;         /* dose lines (aqua) */
-  --goal-line: #3d4249;    /* comfort goal (dark grey, dashed) */
-  --walk: #5d6470;         /* walk ticks (grey) */
-  --zone: #fde8e6;         /* above-goal zone (light red) */
+  --goal-line: #3a2d4a;    /* comfort goal (dark grey, dashed) */
+  --walk: #665b74;         /* walk ticks (grey) */
+  --zone: #fce6ee;         /* above-goal zone (light pink) */
   --good: #1e7a46;
   --good-soft: #e5f4ea;
-  --wait: #5b1f7a;
+  --wait: var(--accent);
   --warn: #8a4b00;
   --error: #a32020;
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -35,7 +39,7 @@ button:disabled { opacity: 0.55; cursor: default; }
 
 /* ---------- Page ---------- */
 .banner {
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent));
   color: #fff;
   text-align: center;
   font-size: 0.78rem;
@@ -54,7 +58,7 @@ button:disabled { opacity: 0.55; cursor: default; }
   gap: 4px 12px;
   margin: 4px 0 14px;
 }
-.header h1 { margin: 0; font-size: 1.25rem; }
+.header h1 { margin: 0; font-size: 1.25rem; color: var(--accent-dark); }
 
 /* R3: demo clock bar (always labelled; amber while the clock is shifted) */
 .demo-clock {
@@ -198,7 +202,7 @@ button:disabled { opacity: 0.55; cursor: default; }
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent-mid);
 }
 .list { margin: 0 0 8px; padding-left: 18px; font-size: 0.92rem; }
 .list li { margin-bottom: 6px; }
@@ -276,7 +280,7 @@ button:disabled { opacity: 0.55; cursor: default; }
 /* ---------- Reply after a log ---------- */
 .reply {
   background: var(--accent-soft);
-  border: 1px solid #dccbe8;
+  border: 1px solid var(--accent-line);
   border-left: 5px solid var(--accent);
   border-radius: 8px;
   padding: 12px 14px;
@@ -307,7 +311,7 @@ button:disabled { opacity: 0.55; cursor: default; }
   height: 28px;
   border: none;
   border-radius: 999px;
-  background: #c7cbd1;
+  background: #cfc3de;
   padding: 0;
   transition: background 0.15s;
 }
@@ -353,11 +357,11 @@ button:disabled { opacity: 0.55; cursor: default; }
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  background: var(--text);
+  background: var(--accent-dark);
   color: #fff;
   border-radius: 10px;
   padding: 12px 8px 12px 16px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 24px rgba(52, 17, 79, 0.3);
   z-index: 10;
   animation: toast-in 0.18s ease-out;
 }
@@ -374,9 +378,9 @@ main { padding-bottom: 96px; }
 
 /* ---------- What changed after a log (live demo) ---------- */
 .scroll-anchor { scroll-margin-top: 12px; }
-.tile-changed { background: #fff3d6; box-shadow: inset 0 0 0 2px #ffb020; animation: tile-flash 1.2s ease-out 2; }
-.tile-was { font-size: 0.72rem; color: var(--warn); font-weight: 600; margin-top: 2px; }
-@keyframes tile-flash { 0% { background: #ffd27a; } 100% { background: #fff3d6; } }
+.tile-changed { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent-mid); animation: tile-flash 1.2s ease-out 2; }
+.tile-was { font-size: 0.72rem; color: var(--accent); font-weight: 600; margin-top: 2px; }
+@keyframes tile-flash { 0% { background: var(--accent-line); } 100% { background: var(--accent-soft); } }
 
 .chart-new {
   position: absolute;
@@ -386,16 +390,16 @@ main { padding-bottom: 96px; }
   background: #fff;
   border: 3px solid var(--pain);
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 0 rgba(42, 120, 214, 0.6);
+  box-shadow: 0 0 0 0 rgba(122, 63, 196, 0.6);
   animation: pulse 1.4s ease-out infinite;
   pointer-events: none;
 }
-@keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(42, 120, 214, 0); } 100% { box-shadow: 0 0 0 0 rgba(42, 120, 214, 0); } }
+@keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(122, 63, 196, 0); } 100% { box-shadow: 0 0 0 0 rgba(122, 63, 196, 0); } }
 
 .c-dose-new { stroke-width: 5; }
 
-.list li.is-new { background: #fff3d6; border-radius: 4px; padding: 2px 6px; margin-left: -6px; }
-.list li.is-new::after { content: ' NEW'; font-size: 0.68rem; font-weight: 700; color: var(--warn); }
+.list li.is-new { background: var(--accent-soft); border-radius: 4px; padding: 2px 6px; margin-left: -6px; }
+.list li.is-new::after { content: ' NEW'; font-size: 0.68rem; font-weight: 700; color: var(--accent); }
 
 .toast-action { margin-top: 8px; border: 1px solid rgba(255, 255, 255, 0.4); background: none; color: #fff; border-radius: 6px; padding: 6px 10px; font-weight: 600; }
 
@@ -412,15 +416,21 @@ main { padding-bottom: 96px; }
   padding: 5px 0;
   font-size: 0.86rem;
 }
-.why-row.is-new { background: #fff3d6; border-radius: 4px; padding: 5px 6px; margin: 0 -6px; }
+.why-row.is-new { background: var(--accent-soft); border-radius: 4px; padding: 5px 6px; margin: 0 -6px; }
 .why-track { position: relative; height: 10px; }
 .why-zero { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); opacity: 0.6; }
 .why-bar { position: absolute; top: 0; height: 10px; border-radius: 3px; }
 .why-sooner { background: #c0504d; }
 .why-later { background: var(--good); }
 .why-value { white-space: nowrap; font-weight: 600; font-size: 0.8rem; text-align: right; min-width: 92px; }
-.why-was { font-weight: 400; color: var(--warn); }
+.why-was { font-weight: 400; color: var(--accent); }
 @media (max-width: 420px) {
   .why-row { grid-template-columns: 1fr auto; }
   .why-track { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* purple theme: hover and focus states */
+.btn-quick:hover:not(:disabled), .chip:hover:not(:disabled):not(.chip-on) { background: var(--accent-soft); }
+.btn-primary:hover:not(:disabled), .btn-small:hover:not(:disabled), .chip-on:hover { background: var(--accent-dark); }
+.btn-ghost:hover:not(:disabled) { border-color: var(--accent-line); background: var(--accent-soft); }
+:focus-visible { outline: 2px solid var(--accent-mid); outline-offset: 2px; }

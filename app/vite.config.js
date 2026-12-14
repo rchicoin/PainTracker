@@ -14,8 +14,8 @@ export default defineConfig({
         name: 'PainTracker',
         short_name: 'PainTracker',
         description: 'Learns your pain pattern and gives you a heads-up before pain returns. Demo, synthetic data.',
-        theme_color: '#5b1f7a',
-        background_color: '#f4f5f7',
+        theme_color: '#34114f',
+        background_color: '#f6f2fb',
         display: 'standalone',
         start_url: '/',
         icons: [
