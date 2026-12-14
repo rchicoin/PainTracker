@@ -114,20 +114,19 @@ function tiles(d) {
       key: 'pain',
       title: 'Pain now',
       value: d.painNow ? `${d.painNow.score}/10` : '—',
-      detail: d.painNow ? `logged ${formatTime(d.painNow.at)} · goal ${d.patient.goal}` : `goal ${d.patient.goal}`,
+      detail: d.painNow ? `logged ${formatTime(d.painNow.at)}` : null,
     },
     {
       key: 'next',
       title: 'Next dose',
       value: d.doseAllowedNow ? 'Allowed now' : formatTime(d.nextDoseAt),
-      detail: d.doseAllowedNow ? 'within your prescription' : 'earliest your prescription allows',
+      detail: d.doseAllowedNow ? null : 'earliest your prescription allows',
     },
     {
       key: 'back',
       title: 'Pain likely back',
       value: !d.painLikelyBackAt ? '—' : backPassed ? 'Already back' : formatTime(d.painLikelyBackAt),
-      detail: !d.painLikelyBackAt ? 'after your next dose' : backPassed
-        ? `expected from ${formatTime(d.painLikelyBackAt)}` : 'predicted, after your last dose',
+      detail: !d.painLikelyBackAt ? 'after your next dose' : backPassed ? null : 'predicted, after your last dose',
     },
     {
       key: 'mg',
@@ -135,7 +134,7 @@ function tiles(d) {
       value: `${d.mgUsed24h} of ${d.mgMax24h} mg`,
       detail: left ? `${left} mg left in your daily max` : 'daily max reached',
     },
-    { key: 'relief', title: 'Relief per dose', value: formatHours(d.reliefHours), detail: 'typical for you' },
+    { key: 'relief', title: 'Your approx. relief per dose', value: formatHours(d.reliefHours), detail: null },
   ]
 }
 
@@ -148,7 +147,7 @@ function Tile({ title, value, detail, was }) {
     <div className={`tile ${was ? 'tile-changed' : ''}`}>
       <div className="tile-title">{title}</div>
       <div className="tile-value">{value}</div>
-      <div className="tile-label">{detail}</div>
+      {detail && <div className="tile-label">{detail}</div>}
       {was && <div className="tile-was">was {was}</div>}
     </div>
   )
