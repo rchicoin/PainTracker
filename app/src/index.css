@@ -149,7 +149,6 @@ button:disabled { opacity: 0.55; cursor: default; }
 .c-forecast { fill: none; stroke: var(--forecast); stroke-width: 2.5; stroke-dasharray: 5 4; stroke-linejoin: round; }
 .c-forecast-old { opacity: 0.3; }
 .c-now { stroke: var(--text); stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.6; }
-.chart-now-label { position: absolute; top: -16px; transform: translateX(-50%); font-size: 0.7rem; color: var(--muted); }
 .chart-forecast-note { margin: 4px 24px 0; }
 
 /* "How to read this chart" (legend + explanation, collapsed by default) */
@@ -201,12 +200,12 @@ button:disabled { opacity: 0.55; cursor: default; }
 }
 .chart-tip-forecast { border-left: 4px dashed var(--forecast); }
 .chart-dot-forecast { background: #fff; border: 3px solid var(--forecast); }
-.chart-axis {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.78rem;
-  margin: 6px 24px 0;
-}
+.chart-axis { position: relative; height: 22px; margin: 2px 24px 0; font-size: 0.72rem; }
+.axis-tick { position: absolute; top: 6px; transform: translateX(-50%); white-space: nowrap; }
+.axis-tick::before { content: ''; position: absolute; left: 50%; top: -6px; height: 4px; border-left: 1px solid var(--muted); opacity: 0.6; }
+.axis-now { font-weight: 700; color: var(--text); }
+.c-hour { stroke: var(--border); stroke-width: 1; }
+@media (max-width: 639px) { .tick-minor { display: none; } }
 
 /* ---------- Patterns / heads-ups ---------- */
 .two-col { display: grid; gap: 4px 24px; }

@@ -9,6 +9,21 @@ import { formatTime } from '../format.js'
 const H24 = 24 * 60 * 60 * 1000
 const MAX_AHEAD = 6 * 60 * 60 * 1000 // show at most 6 h of forecast past now
 const y = (score) => 92 - score * 8.4 // 0 → 92, 10 → 8
+const TICK_H = 3 // hour labels every 3 h (every 6 h on phones, see .tick-minor in index.css)
+const hourLabel = (ms) => new Date(ms).toLocaleTimeString([], { hour: 'numeric' })
+
+// Clock-hour ticks between start and end (local time), skipping ones too close to "now".
+function hourTicks(start, end, nowMs) {
+  const first = new Date(start)
+  first.setMinutes(0, 0, 0)
+  first.setHours(Math.ceil((first.getHours() + (start > first.getTime() ? 1 : 0)) / TICK_H) * TICK_H)
+  const ticks = []
+  for (let t = first.getTime(), i = 0; t < end; t += TICK_H * 3600000, i++) {
+    const nearNow = Math.abs(t - nowMs) < 2.5 * 3600000 // leave room for the "now" label
+    if (!nearNow && t > start) ticks.push({ t, minor: new Date(t).getHours() % (TICK_H * 2) !== 0 })
+  }
+  return ticks
+}
 
 export default function PainChart({ now, chart, doses, walks, goal, prev, forecast = [] }) {
   const [hover, setHover] = useState(null)
@@ -20,6 +35,7 @@ export default function PainChart({ now, chart, doses, walks, goal, prev, foreca
   const end = Math.min(Math.max(nowMs, forecastEnd), nowMs + MAX_AHEAD)
   const x = (iso) => ((new Date(iso).getTime() - start) / (end - start)) * 100
   const ahead = end > nowMs
+  const ticks = hourTicks(start, end, nowMs)
 
   const toLine = (pts) => pts.map((p) => `${x(p.time)},${y(p.score)}`).join(' ')
   const forecastLine = toLine(forecast)
@@ -80,6 +96,10 @@ export default function PainChart({ now, chart, doses, walks, goal, prev, foreca
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="chart-svg">
           {/* zone above your goal */}
           <rect x="0" y={y(10)} width="100" height={y(goal) - y(10)} className="c-zone" />
+          {/* faint hour guide lines (match the hour labels under the chart) */}
+          {ticks.map((k) => (
+            <line key={k.t} x1={x(k.t)} x2={x(k.t)} y1="0" y2="100" className={`c-hour ${k.minor ? 'tick-minor' : ''}`} />
+          ))}
           {/* doses */}
           {doses.map((d) => (
             <line
@@ -112,12 +132,6 @@ export default function PainChart({ now, chart, doses, walks, goal, prev, foreca
           goal {goal}
         </span>
 
-        {ahead && (
-          <span className="chart-now-label" style={{ left: `${x(now)}%` }}>
-            now
-          </span>
-        )}
-
         {newPoints.map((p) => (
           <span
             key={p.time}
@@ -147,9 +161,14 @@ export default function PainChart({ now, chart, doses, walks, goal, prev, foreca
         )}
       </div>
 
-      <div className="chart-axis muted">
-        <span>−24 h</span>
-        {ahead ? <span>{formatTime(new Date(end).toISOString())}</span> : <span>now</span>}
+      {/* time axis: clock hours, plus "now" where it falls */}
+      <div className="chart-axis muted" aria-hidden="true">
+        {ticks.map((k) => (
+          <span key={k.t} className={`axis-tick ${k.minor ? 'tick-minor' : ''}`} style={{ left: `${x(k.t)}%` }}>
+            {hourLabel(k.t)}
+          </span>
+        ))}
+        <span className="axis-tick axis-now" style={{ left: `${x(now)}%` }}>now</span>
       </div>
       {ahead && (
         <p className="chart-forecast-note muted small">
