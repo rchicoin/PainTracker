@@ -7,9 +7,11 @@ import WhyCard from './WhyCard.jsx'
 // "What we've noticed" and "Heads-ups" side by side.
 // `prev` is the dashboard before the latest log (or null). Anything that changed
 // since then is highlighted, so updates are easy to see in the demo.
-export default function MyStatus({ data, prev, busy, onSaveName, onEditMedication }) {
+export default function MyStatus({ data, prev, busy, onSaveName, onSkipName, onEditMedication }) {
   const { patient } = data
-  const [nameDraft, setNameDraft] = useState(null) // null = not editing
+  const [nameDraft, setNameDraft] = useState(null) // null = not editing (unless asking on a first visit)
+  const firstVisit = Boolean(patient.askName) // ask before showing "Hi, Sam" (until saved or skipped)
+  const draft = nameDraft ?? ''
   const canDose = data.doseAllowedNow
   const before = prev ? tileMap(prev) : null
 
@@ -23,7 +25,7 @@ export default function MyStatus({ data, prev, busy, onSaveName, onEditMedicatio
     <section className={`card status-card ${canDose ? 'edge-good' : 'edge-wait'}`}>
       <div className="card-head">
         <div>
-          {nameDraft === null ? (
+          {nameDraft === null && !firstVisit ? (
             <h2 className="card-title">
               Hi, {patient.name.split(' ')[0]}{' '}
               <button className="name-edit" disabled={busy} onClick={() => setNameDraft('')}
@@ -36,21 +38,28 @@ export default function MyStatus({ data, prev, busy, onSaveName, onEditMedicatio
               className="name-form"
               onSubmit={(e) => {
                 e.preventDefault()
-                onSaveName(nameDraft, () => setNameDraft(null))
+                onSaveName(draft, () => setNameDraft(null))
               }}
             >
+              {firstVisit && <label htmlFor="first-name" className="name-question">Hi! What’s your first name?</label>}
               <input
+                id="first-name"
                 className="text-input name-input"
-                autoFocus
+                autoFocus={!firstVisit /* don't pop the phone keyboard on page load */}
                 maxLength={30}
                 placeholder="Your first name"
                 aria-label="Your first name"
-                value={nameDraft}
+                value={draft}
                 onChange={(e) => setNameDraft(e.target.value)}
                 required
               />
               <button type="submit" className="btn-small" disabled={busy}>Save</button>
-              <button type="button" className="btn-ghost" onClick={() => setNameDraft(null)}>Cancel</button>
+              {firstVisit ? (
+                <button type="button" className="btn-ghost" disabled={busy}
+                  onClick={() => { setNameDraft(null); onSkipName() }}>Skip</button>
+              ) : (
+                <button type="button" className="btn-ghost" onClick={() => setNameDraft(null)}>Cancel</button>
+              )}
             </form>
           )}
           <p className="card-sub muted">

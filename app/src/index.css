@@ -466,3 +466,4 @@ main { padding-bottom: 96px; }
 .name-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .name-form .btn-small { margin-left: 0; }
 .name-input { width: 170px; margin: 0; }
+.name-question { flex-basis: 100%; font-size: 1.1rem; font-weight: 700; margin-bottom: 2px; }

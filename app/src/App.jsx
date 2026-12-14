@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { getDashboard, logEntry, resetDemo, saveName, savePrescription, setDemoClock } from './api.js'
+import { getDashboard, logEntry, resetDemo, saveName, savePrescription, setDemoClock, skipName } from './api.js'
 import DemoClock from './components/DemoClock.jsx'
 import MedicationCard from './components/MedicationCard.jsx'
 import MyStatus from './components/MyStatus.jsx'
@@ -43,6 +43,15 @@ export default function App() {
   // R4: save the prescription; the engine uses the new limits from the next check on.
   const handlePrescription = (rx, onDone) => send(() => savePrescription(rx), onDone)
   const handleName = (name, onDone) => send(() => saveName(name), onDone)
+  // "Skip" on the first-visit name question: keep the demo name, no pop-up message.
+  async function handleSkipName() {
+    try {
+      await skipName()
+      await loadDashboard()
+    } catch (err) {
+      setError(err.message)
+    }
+  }
   // "Edit" next to the medication line: open the My medication form (it scrolls itself into view).
   const [medEditRequest, setMedEditRequest] = useState(0)
 
@@ -139,7 +148,7 @@ export default function App() {
           )}
           {!dash && !dashError && <div className="card muted">Loading your dashboard…</div>}
           <div ref={statusRef} className="scroll-anchor">{dash && (
-            <MyStatus data={dash} prev={prev} busy={busy} onSaveName={handleName}
+            <MyStatus data={dash} prev={prev} busy={busy} onSaveName={handleName} onSkipName={handleSkipName}
               onEditMedication={() => setMedEditRequest((n) => n + 1)} />
           )}</div>
 

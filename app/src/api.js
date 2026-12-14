@@ -24,6 +24,7 @@ export const savePrescription = (rx) => run(() => engine.savePrescription(rx))
 
 // Optional first name for the greeting (saved only on this device).
 export const saveName = (name) => run(() => engine.saveName(name))
+export const skipName = () => run(() => engine.skipName())
 
 // Was POST /demo-clock (R3): { advanceMinutes } or { reset: true }. The app always shows "Demo time".
 export const setDemoClock = (change) => run(() => engine.setDemoClock(change))

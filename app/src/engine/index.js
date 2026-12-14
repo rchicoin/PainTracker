@@ -114,6 +114,7 @@ export async function getDashboard() {
   const now = nowMs(db)
   const result = compute(db, now, await getWeather())
   if (db.demoOffsetMin) result.demo = { active: true, offsetMin: db.demoOffsetMin }
+  result.patient.askName = !db.nameAsked // new visitors are asked for their first name (once)
   delete result.prediction // internal (features for learning), not part of the dashboard contract
   return result
 }
@@ -271,8 +272,17 @@ export async function saveName(raw) {
   const db = load()
   const rx = db.tables.prescription.find((r) => r.patientId === PATIENT_ID)
   db.tables.prescription = [{ ...rx, name }]
+  db.nameAsked = true
   save(db)
   return { ok: true, message: `Nice to meet you, ${name.split(' ')[0]}! Your name is saved on this device only.`, warning: null }
+}
+
+/** Visitor chose not to give a name: keep the demo name and stop asking. */
+export async function skipName() {
+  const db = load()
+  db.nameAsked = true
+  save(db)
+  return { ok: true }
 }
 
 // ---------- POST /demo-clock: { advanceMinutes } or { reset: true } (demo only, always labelled) ----------
