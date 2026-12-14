@@ -13,9 +13,9 @@
   --accent-soft: #efe6fa;  /* soft backgrounds */
   /* chart: three data colours chosen to stay distinct for colour-blind viewers (validated as a set);
      reference marks (goal, walks) are neutral and told apart by shape and position */
-  --pain: #7a3fc4;         /* pain line (purple) */
+  --pain: #5a2fb0;         /* pain line (deep violet) */
   --forecast: #eb6834;     /* expected pain after the last dose (orange, dashed) */
-  --dose: #1baf7a;         /* dose lines (aqua) */
+  --dose: #c06ee8;         /* dose lines (light orchid purple) */
   --goal-line: #3a2d4a;    /* comfort goal (dark grey, dashed) */
   --walk: #665b74;         /* walk ticks (grey) */
   --zone: #fce6ee;         /* above-goal zone (light pink) */
@@ -390,11 +390,11 @@ main { padding-bottom: 96px; }
   background: #fff;
   border: 3px solid var(--pain);
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 0 rgba(122, 63, 196, 0.6);
+  box-shadow: 0 0 0 0 rgba(90, 47, 176, 0.6);
   animation: pulse 1.4s ease-out infinite;
   pointer-events: none;
 }
-@keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(122, 63, 196, 0); } 100% { box-shadow: 0 0 0 0 rgba(122, 63, 196, 0); } }
+@keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(90, 47, 176, 0); } 100% { box-shadow: 0 0 0 0 rgba(90, 47, 176, 0); } }
 
 .c-dose-new { stroke-width: 5; }
 
