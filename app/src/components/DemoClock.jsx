@@ -49,7 +49,7 @@ export default function DemoClock({ dash, busy, onChange, onReset }) {
       <summary className="demo-clock-label">
         <strong>🕒 Demo</strong>
         <span className="small">
-          {' '}· fictional patient, saved on this device
+          {' '}· saved on this device
           {dash && (active ? (
             <> · demo time <strong>{formatTime(dash.now)}</strong> ({formatOffset(demo.offsetMin)} ahead of real time)</>
           ) : (
