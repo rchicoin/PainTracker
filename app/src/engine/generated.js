@@ -304,7 +304,6 @@ function explainPrediction(weights, f, offsetHours, doseTime) {
     : hour >= 18 && hour < 22 ? "evening" : "night");
   const groups = [
     [timeLabel, ["hour_sin", "hour_cos", "evening"]],
-    [isNum(f.pain_at_dose) ? `Pain: ${f.pain_at_dose}/10 at dose` : "Pain: not logged at dose", ["pain_at_dose"]],
     [f.walk_km_prev_3h > 0 ? `Walk: ${round(f.walk_km_prev_3h, 1)} km before` : "Walk: none before",
       ["walk_km_prev_3h", "walk_min_prev_3h", "steps_prev_3h"]],
     [f.physio_next_2h ? "Physio: soon after" : "Physio: none soon after", ["physio_next_2h"]],
@@ -317,7 +316,8 @@ function explainPrediction(weights, f, offsetHours, doseTime) {
   const items = groups
     .map(([label, names]) => ({ label, minutes: Math.round(effect(names) * 60) }))
     .sort((a, b) => Math.abs(b.minutes) - Math.abs(a.minutes));
-  // (The personal offset is not listed here: it is a learned correction, not a cause.)
+  // Not listed (still used by the prediction): the personal offset (a learned correction) and the pain
+  // level at the dose (how bad the pain was, not something that brings it back).
   return items;
 }
 
