@@ -120,7 +120,7 @@ export default function QuickActions({ onLog, busy, dash }) {
       )}
 
       <form className="walk-row" onSubmit={logWalk}>
-        <span>🚶 I walked ~</span>
+        <span>I walked ~</span>
         <input
           type="number"
           inputMode="numeric"

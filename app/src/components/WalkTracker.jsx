@@ -5,7 +5,7 @@ export default function WalkTracker({ tracker }) {
   return (
     <section className="card">
       <div className="walk-head">
-        <h3 className="section-label">🚶 Auto walk tracking</h3>
+        <h3 className="section-label">Auto walk tracking</h3>
         {status !== 'unsupported' && (
           <button
             type="button"
