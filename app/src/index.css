@@ -14,9 +14,9 @@
   /* chart: only red, blue and purple shades; pain, doses, forecast and goal validated as a
      colour-blind-safe set; walks are told apart by shape and position (ticks along the bottom) */
   --pain: #5a2fb0;         /* pain line (deep violet) */
-  --forecast: #1d6fb8;     /* expected pain after the last dose (blue, dashed) */
+  --forecast: #c0392b;     /* expected pain after the last dose (red, dashed) */
   --dose: #c06ee8;         /* dose lines (light orchid purple) */
-  --goal-line: #c0392b;    /* comfort goal (red, dashed) */
+  --goal-line: #1d6fb8;    /* comfort goal (blue, dashed) */
   --walk: #1e3a6e;         /* walk ticks (navy) */
   --zone: #faf7fe;         /* above-goal zone (very light lavender, lighter than any other lavender) */
   --good: #1d6fb8;         /* positive: dose allowed, pain back later (blue; pairs with red for colour-blind viewers) */

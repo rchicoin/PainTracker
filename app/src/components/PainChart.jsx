@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { formatTime } from '../format.js'
 
-// Last-24 h pain chart: deep violet line = pain, dashed red = your goal, light purple lines = doses,
-// navy marks at the bottom = walks, dashed blue = expected pain after the last dose, lavender = above goal
+// Last-24 h pain chart: deep violet line = pain, dashed blue = your goal, light purple lines = doses,
+// navy marks at the bottom = walks, dashed red = expected pain after the last dose, lavender = above goal
 // (R5 `forecast` from the engine; can reach past now). Colours live in index.css (:root).
 // Drawn in a 0–100 box stretched to fit; strokes stay crisp with non-scaling-stroke.
 
