@@ -76,6 +76,9 @@ button:disabled { opacity: 0.55; cursor: default; }
 .demo-clock.is-active { background: #fff3d6; border: 2px solid var(--warn); color: var(--warn); }
 .demo-clock-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
 .demo-clock-buttons .btn-small { margin-left: 0; }
+.demo-clock-label, .demo-clock-hint, .demo-clock-buttons { flex-basis: 100%; }
+.demo-clock-hint { margin: -4px 0 0; }
+.demo-clock.is-active .demo-clock-hint { color: inherit; }
 .demo-clock-select { min-height: 42px; padding: 0 10px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--text); font: inherit; }
 
 /* R4: My medication */

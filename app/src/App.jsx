@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { getDashboard, logEntry, resetDemo, savePrescription, setDemoClock } from './api.js'
 import DemoClock from './components/DemoClock.jsx'
 import MedicationCard from './components/MedicationCard.jsx'
-import { formatTime } from './format.js'
 import MyStatus from './components/MyStatus.jsx'
 import PainForm from './components/PainForm.jsx'
 import QuickActions from './components/QuickActions.jsx'
@@ -124,15 +123,9 @@ export default function App() {
       <div className="app">
         <header className="header">
           <h1>PainTracker</h1>
-          {dash && (
-            <span className="muted small">
-              Updated {formatTime(dash.now)} · demo data on this device ·{' '}
-              <button className="link-btn" disabled={busy} onClick={handleResetDemo}>Reset demo</button>
-            </span>
-          )}
         </header>
 
-        <DemoClock dash={dash} busy={busy} onChange={handleDemoClock} />
+        <DemoClock dash={dash} busy={busy} onChange={handleDemoClock} onReset={handleResetDemo} />
 
         <main>
           {dashError && (

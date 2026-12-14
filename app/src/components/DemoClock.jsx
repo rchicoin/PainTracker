@@ -1,9 +1,12 @@
 import { useState } from 'react'
 import { formatTime } from '../format.js'
 
-// R3: demo clock bar. The engine moves "now" forward (setDemoClock) so a demo can show
-// learning and heads-ups without waiting hours. It does not simulate anything in between:
-// it only skips time. Always clearly labelled; never hidden while active.
+// Demo panel: everything demo-related in one place.
+// - which data this is (a fictional patient, saved on this device) and when it was last updated
+// - skip ahead (R3 demo clock): the engine moves "now" forward so a demo can show learning and
+//   heads-ups without waiting hours. It only skips time; it doesn't simulate anything in between.
+// - back to real time, and reset the demo patient
+// Always clearly labelled; turns amber while the clock is ahead of real time.
 const STEPS = [
   { min: 30, label: '30 min' },
   { min: 60, label: '1 hour' },
@@ -13,28 +16,28 @@ const STEPS = [
   { min: 1440, label: '24 hours' },
 ]
 
-export default function DemoClock({ dash, busy, onChange }) {
+export default function DemoClock({ dash, busy, onChange, onReset }) {
   const [step, setStep] = useState(60)
   const demo = dash?.demo
   const active = Boolean(demo?.active)
-  const ahead = active ? formatOffset(demo.offsetMin) : null
 
   return (
-    <div className={`demo-clock${active ? ' is-active' : ''}`} role="status">
-      <span className="demo-clock-label">
-        🕒 {active ? (
-          <>
-            Demo time <strong>{formatTime(dash.now)}</strong>
-            <span className="small"> ({ahead} ahead of real time)</span>
-          </>
-        ) : (
-          <>
-            Skip ahead (demo)
-            <span className="small muted"> · jump forward in time, e.g. after a dose, to see heads-ups and learning</span>
-          </>
-        )}
-      </span>
-      <span className="demo-clock-buttons">
+    <section className={`demo-clock${active ? ' is-active' : ''}`} role="status" aria-label="Demo controls">
+      <div className="demo-clock-label">
+        <strong>🕒 Demo</strong>
+        <span className="small">
+          {' '}· fictional patient, saved on this device
+          {dash && (active ? (
+            <> · demo time <strong>{formatTime(dash.now)}</strong> ({formatOffset(demo.offsetMin)} ahead of real time)</>
+          ) : (
+            <> · updated {formatTime(dash.now)}</>
+          ))}
+        </span>
+      </div>
+      <p className="demo-clock-hint small muted">
+        Skip ahead after a dose to see heads-ups and learning without waiting.
+      </p>
+      <div className="demo-clock-buttons">
         <select
           className="demo-clock-select"
           aria-label="How far to skip ahead"
@@ -52,8 +55,11 @@ export default function DemoClock({ dash, busy, onChange }) {
         <button className="btn-ghost" disabled={busy || !active} onClick={() => onChange({ reset: true })}>
           Back to real time
         </button>
-      </span>
-    </div>
+        <button className="btn-ghost" disabled={busy} onClick={onReset}>
+          Reset demo
+        </button>
+      </div>
+    </section>
   )
 }
 
