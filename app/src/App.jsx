@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { USING_FAKE_DATA, getDashboard, logEntry, savePrescription, setDemoClock } from './api.js'
+import { getDashboard, logEntry, resetDemo, savePrescription, setDemoClock } from './api.js'
 import DemoClock from './components/DemoClock.jsx'
 import MedicationCard from './components/MedicationCard.jsx'
 import { formatTime } from './format.js'
@@ -39,10 +39,10 @@ export default function App() {
       .catch((err) => setDashError(err.message))
   }, [])
 
-  // Send any entry to n8n, show its reply, then refresh the dashboard and
+  // Send any entry to the engine, show its reply, then refresh the dashboard and
   // highlight what changed for 20 s. `onDone` lets a form reset itself.
   const handleLog = (entry, onDone) => send(() => logEntry(entry), onDone)
-  // R4: save the prescription; n8n uses the new limits from the next check on.
+  // R4: save the prescription; the engine uses the new limits from the next check on.
   const handlePrescription = (rx, onDone) => send(() => savePrescription(rx), onDone)
 
   async function send(call, onDone) {
@@ -71,6 +71,24 @@ export default function App() {
       await refreshAndHighlight(before)
     } catch (err) {
       setReply(null)
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  // Start over with a fresh copy of the demo patient (this browser's entries are cleared).
+  async function handleResetDemo() {
+    if (!window.confirm('Start over with a fresh demo patient? Everything you logged on this device will be cleared.')) return
+    setBusy(true)
+    try {
+      await resetDemo()
+      clearTimeout(prevTimer.current)
+      setPrev(null)
+      setReply({ ok: true, message: 'Demo reset. You have a fresh copy of the demo patient.', warning: null })
+      setError(null)
+      await loadDashboard()
+    } catch (err) {
       setError(err.message)
     } finally {
       setBusy(false)
@@ -109,8 +127,8 @@ export default function App() {
           <h1>PainTracker</h1>
           {dash && (
             <span className="muted small">
-              Updated {formatTime(dash.now)} ·{' '}
-              {USING_FAKE_DATA ? <span className="fake-tag">sample data, n8n not connected</span> : 'from n8n'}
+              Updated {formatTime(dash.now)} · demo data on this device ·{' '}
+              <button className="link-btn" disabled={busy} onClick={handleResetDemo}>Reset demo</button>
             </span>
           )}
         </header>

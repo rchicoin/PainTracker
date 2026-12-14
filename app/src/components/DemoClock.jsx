@@ -1,6 +1,6 @@
 import { formatTime } from '../format.js'
 
-// R3: demo clock bar. n8n moves "now" forward (POST /demo-clock) so the demo video can show
+// R3: demo clock bar. The engine moves "now" forward (setDemoClock) so a demo can show
 // learning without waiting hours. Always clearly labelled; never hidden while active.
 export default function DemoClock({ dash, busy, onChange }) {
   const demo = dash?.demo

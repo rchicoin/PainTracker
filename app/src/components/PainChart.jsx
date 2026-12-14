@@ -3,7 +3,7 @@ import { formatTime } from '../format.js'
 
 // Last-24 h pain chart: blue line = pain, dashed green = your goal,
 // purple lines = doses, small marks at the bottom = walks,
-// dashed blue = expected pain after the last dose (R5 `forecast` from n8n; can reach past now).
+// dashed blue = expected pain after the last dose (R5 `forecast` from the engine; can reach past now).
 // Drawn in a 0–100 box stretched to fit; strokes stay crisp with non-scaling-stroke.
 
 const H24 = 24 * 60 * 60 * 1000

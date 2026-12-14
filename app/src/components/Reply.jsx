@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-// Pop-up at the bottom of the screen with n8n's reply after a log (or an error).
+// Pop-up at the bottom of the screen with the engine's reply after a log (or an error).
 // Plain replies hide after 8 s; warnings and errors stay until dismissed.
 export default function Reply({ reply, error, onClose, onShow }) {
   const sticky = Boolean(error || reply?.warning)

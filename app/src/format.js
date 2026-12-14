@@ -6,7 +6,7 @@ export function formatTime(iso) {
 }
 
 // "today"/"tomorrow" + "15:00" (from a time input) -> ISO 8601 with this device's offset,
-// e.g. "2026-11-15T15:00:00-08:00". Just converts what the user typed; n8n checks it.
+// e.g. "2026-11-15T15:00:00-08:00". Just converts what the user typed; the engine checks it.
 export function toLocalIso(dayOffset, hhmm) {
   const [h, m] = hhmm.split(':').map(Number)
   const d = new Date()

@@ -6,7 +6,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 export default defineConfig({
   plugins: [
     react(),
-    // A7: installable app. Caches the app's own files only; n8n calls always go to the network.
+    // A7: installable app. Caches the app files so it works offline (all logic and data are on the device).
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],

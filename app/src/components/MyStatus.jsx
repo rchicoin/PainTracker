@@ -31,10 +31,10 @@ export default function MyStatus({ data, prev }) {
       </div>
 
       <div className="tiles">
-        {tiles(data).map((t) => {
-          const was = before?.[t.key]
-          const changed = before && was !== undefined && was !== t.value
-          return <Tile key={t.key + (changed ? '-changed' : '')} {...t} was={changed ? was : null} />
+        {tiles(data).map(({ key, ...tile }) => {
+          const was = before?.[key]
+          const changed = before && was !== undefined && was !== tile.value
+          return <Tile key={key + (changed ? '-changed' : '')} {...tile} was={changed ? was : null} />
         })}
       </div>
 

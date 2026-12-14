@@ -257,7 +257,7 @@ button:disabled { opacity: 0.55; cursor: default; }
   font-weight: 700;
 }
 
-/* ---------- Reply from n8n ---------- */
+/* ---------- Reply after a log ---------- */
 .reply {
   background: var(--accent-soft);
   border: 1px solid #dccbe8;
@@ -318,7 +318,6 @@ button:disabled { opacity: 0.55; cursor: default; }
 }
 
 /* ---------- A8 polish ---------- */
-.fake-tag { background: #fff3d6; color: var(--warn); padding: 1px 6px; border-radius: 4px; font-weight: 600; }
 
 .confirm { background: var(--accent-soft); border-radius: 6px; padding: 10px 12px; margin: -2px 0 10px; font-size: 0.9rem; }
 .confirm p { margin: 0 0 8px; }

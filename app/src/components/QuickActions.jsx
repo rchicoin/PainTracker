@@ -13,7 +13,7 @@ export default function QuickActions({ onLog, busy, dash }) {
   const [physioDay, setPhysioDay] = useState(0) // 0 = today, 1 = tomorrow
   const [physioTime, setPhysioTime] = useState('15:00')
 
-  // R1: n8n saves the appointment and replies with how the prediction moved.
+  // R1: the engine saves the appointment and replies with how the prediction moved.
   function logPhysio(e) {
     e.preventDefault()
     if (!physioTime) return

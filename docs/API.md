@@ -1,5 +1,7 @@
 # API contract: app ⇄ n8n
 
+> **Update (Dec 2026):** the live app no longer calls n8n. The same requests and replies are now handled in the browser by `app/src/engine/` (`logEntry`, `getDashboard`, `savePrescription`, `setDemoClock` in `app/src/api.js`). The shapes below are unchanged. The n8n version is at the `hackathon-submission` tag.
+
 The app calls n8n webhooks. Base URL comes from `app/.env`:
 
 ```

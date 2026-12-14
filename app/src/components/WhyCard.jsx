@@ -1,6 +1,6 @@
 // R2: "Why" card. Shows what moved "pain likely back" for the last dose,
-// compared with an average dose. Data comes from n8n (`why` in /dashboard);
-// the card is hidden until n8n sends it.
+// compared with an average dose. Data comes from the engine (`why` in the dashboard);
+// the card is hidden when there is none.
 // minutes < 0 = pain back sooner, > 0 = later.
 
 export default function WhyCard({ why, before }) {

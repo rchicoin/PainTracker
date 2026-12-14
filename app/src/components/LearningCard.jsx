@@ -1,4 +1,4 @@
-// "How PainTracker learns": shows the personal model numbers n8n sends.
+// "How PainTracker learns": shows the personal model numbers from the engine.
 export default function LearningCard({ model }) {
   if (!model) return null
   const min = Math.abs(model.personalOffsetMin)

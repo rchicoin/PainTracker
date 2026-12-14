@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
-// R4: "My medication". Shows the prescription n8n uses for every dose check, and lets the
-// patient enter it from their label. n8n validates and saves it; the app only collects input.
+// R4: "My medication". Shows the prescription the engine uses for every dose check, and lets the
+// patient enter it from their label. The engine validates and saves it; this card only collects input.
 const FIELDS = [
   { key: 'drug', label: 'Medication name', type: 'text', maxLength: 40 },
   { key: 'doseMg', label: 'Dose (mg)', type: 'number', min: 0, step: 'any' },
