@@ -469,6 +469,6 @@ main { padding-bottom: 96px; }
 .name-input { width: 170px; margin: 0; }
 .name-question { flex-basis: 100%; font-size: 1.1rem; font-weight: 700; margin-bottom: 2px; }
 
-/* Why card: bold factor name with a plain-language detail underneath */
-.why-label strong { display: block; font-weight: 700; }
-.why-detail { display: block; color: var(--muted); font-size: 0.8rem; }
+/* Why card: bold one-word factor name, short detail after it on the same line */
+.why-label strong { font-weight: 700; }
+.why-detail { color: var(--muted); margin-left: 6px; }

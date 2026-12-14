@@ -51,10 +51,10 @@ export default function WhyCard({ why, before }) {
   )
 }
 
-// "Pain level: it was 9/10 when you took it" -> bold category, plain detail underneath.
+// "Pain: 9/10 at dose" -> bold name, short detail after it.
 function WhyLabel({ label }) {
   const i = label.indexOf(': ')
-  if (i < 0) return <span className="why-label">{label}</span>
+  if (i < 0) return <span className="why-label"><strong>{label}</strong></span>
   return (
     <span className="why-label">
       <strong>{label.slice(0, i)}</strong>
