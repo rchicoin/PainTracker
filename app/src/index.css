@@ -288,7 +288,6 @@ button:disabled { opacity: 0.55; cursor: default; }
 
 /* ---------- Footer ---------- */
 .safety { text-align: center; font-size: 0.9rem; margin: 6px 8px 16px; }
-.footer { font-size: 0.78rem; color: var(--muted); padding: 4px 0 24px; }
 
 /* ---------- Wider screens ---------- */
 @media (min-width: 640px) {
@@ -369,8 +368,8 @@ button:disabled { opacity: 0.55; cursor: default; }
 .toast-close { border: none; background: none; color: inherit; font-size: 1.4rem; line-height: 1; padding: 0 8px; opacity: 0.8; }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
-/* leave room so the toast never covers the footer text */
-.footer { padding-bottom: 96px; }
+/* leave room so the toast never covers the last text on the page (the safety line) */
+main { padding-bottom: 96px; }
 
 /* ---------- What changed after a log (live demo) ---------- */
 .scroll-anchor { scroll-margin-top: 12px; }

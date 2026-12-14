@@ -159,13 +159,6 @@ export default function App() {
             Feeling very drowsy or confused? <strong>Don't take more.</strong> Call 811 or your care team.
           </p>
         </main>
-
-        <footer className="footer">
-          Predictions only change <em>when</em> you get a heads-up. Your dose, timing and daily max always come from
-          your prescription.
-          <br />
-          <strong>Demo with synthetic data. Not medical advice.</strong>
-        </footer>
       </div>
 
       <Reply reply={reply} error={error} onClose={closeReply} onShow={prev ? showChanges : null} />
