@@ -70,8 +70,9 @@ button:disabled { opacity: 0.55; cursor: default; }
   font-size: 0.9rem;
 }
 .demo-clock.is-active { background: #fff3d6; border: 2px solid var(--warn); color: var(--warn); }
-.demo-clock-buttons { display: flex; gap: 6px; }
+.demo-clock-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
 .demo-clock-buttons .btn-small { margin-left: 0; }
+.demo-clock-select { min-height: 42px; padding: 0 10px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--text); font: inherit; }
 
 /* R4: My medication */
 .med-summary { margin: 0 0 10px; font-size: 0.9rem; }
