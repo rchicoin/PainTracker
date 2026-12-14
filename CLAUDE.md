@@ -21,12 +21,15 @@ Since Dec 2026 the app runs without n8n (the n8n Cloud plan expired). The hackat
   learning, heads-ups, replies). Plain JS, no React. `index.js` = the workflow glue;
   `generated.js` = built by `npm run engine` from `ml/predict.js`, `n8n/code/*.js`, `ml/weights.json`
   and `n8n/seed/*.csv`. Never edit `generated.js` by hand. No emails.
-- `data/`: synthetic dataset (fictional patients; fictional drugs "Baselinol", "DemoRelief").
+- `data/`: synthetic dataset (fictional patients; fictional drugs "Baselinol", "DemoRelief"). The live app
+  shows the as-needed drug as "Acetaminophen (demo)" (500 mg / 4 h / 3,000 mg max), set in
+  `app/scripts/build-engine.js` (`DEMO_MEDICATION`); doses in the history are scaled to match.
 - `ml/`: scikit-learn training → `ml/weights.json`; JS prediction helpers.
 - `n8n/`: original n8n workflow JSON files + the rule/learning code the engine reuses.
 
 ## Rules
 - Synthetic / public data only. Never real patient data. "Demo with synthetic data. Not medical advice."
+  A real generic drug name is fine for relatability (keep "(demo)" and label-realistic numbers).
 - Never suggest a dose outside the prescription. Safety text: "Feeling very drowsy or confused?
   Don't take more. Call 811 or your care team."
 - Location: ask permission once; track only while the app is open; compute distance on the

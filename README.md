@@ -3,7 +3,7 @@
 
 PainTracker is a patient web app that learns your personal pain pattern. It shows you when your pain relief is likely to wear off and why, so your pain care can be more precise and personal, always within your prescribed dosing limits. Built with React + Vite and a personalized ML model. Originally built on n8n workflows for a hackathon, later ported to run serverless in the browser.
 
-> ⚠️ **Hackathon demo. Synthetic data only. Not medical advice.** All patients and medications in this project ("Baselinol", "DemoRelief") are fictional. Built for the **UBC LOOP × n8n Buildathon** (Nov 14–15, 2026), n8n track. The submitted n8n version is preserved at the [`hackathon-submission`](../../tree/hackathon-submission) tag.
+> ⚠️ **Hackathon demo. Synthetic data only. Not medical advice.** All patients and their histories are fictional. The live demo uses a familiar medication, "Acetaminophen (demo)" (500 mg, at least 4 h apart, max 3,000 mg in 24 h), with synthetic data; the original dataset uses fictional drugs ("Baselinol", "DemoRelief"). Built for the **UBC LOOP × n8n Buildathon** (Nov 14–15, 2026), n8n track. The submitted n8n version is preserved at the [`hackathon-submission`](../../tree/hackathon-submission) tag.
 
 **Live app:** https://pain-tracker-rosy.vercel.app (installable on your phone: *Add to Home Screen*). No sign-up: each visitor gets their own copy of a fictional demo patient, saved in their browser, with a **Reset demo** button to start over.
 

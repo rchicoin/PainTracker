@@ -13,7 +13,7 @@ import { SEED, WEIGHTS, checkRulesAndPredict, clock, learnFromPain, localIso } f
 
 export const PATIENT_ID = 'P001'
 const STORAGE_KEY = 'paintracker-demo'
-const DATA_VERSION = 1 // bump when the seed or table shape changes, so old browsers get fresh data
+const DATA_VERSION = 2 // bump when the seed or table shape changes, so old browsers get fresh data (2: acetaminophen)
 const STALE_AFTER_DAYS = 7 // demo data untouched this long is replaced with a fresh copy
 const H = 3600000
 const SAFETY = "Feeling very drowsy or confused? Don't take more. Call 811 or your care team."
@@ -150,13 +150,15 @@ export async function logEntry(body) {
   const weatherApi = await getWeather()
 
   // save the row
+  let saved = null
   if (body.type === 'pain') {
     const w = weatherApi?.current || {}
     t.pain_log.push({ patientId: PATIENT_ID, time, score: Number(body.score), note: String(body.note || '').slice(0, 200),
       pressureHpa: w.pressure_msl ?? null, tempC: w.temperature_2m ?? null, precipMm: w.precipitation ?? null })
   } else if (body.type === 'dose') {
     // the amount always comes from the prescription, never from the app
-    t.doses.push({ patientId: PATIENT_ID, time, mg: Number(rx.doseMg), drug: rx.drug, kind: 'as-needed' })
+    saved = { patientId: PATIENT_ID, time, mg: Number(rx.doseMg), drug: rx.drug, kind: 'as-needed' }
+    t.doses.push(saved)
   } else if (body.type === 'meal') {
     t.meals.push({ patientId: PATIENT_ID, time, meal: String(body.meal || 'meal').slice(0, 40) })
   } else if (body.type === 'walk') {
@@ -185,11 +187,11 @@ export async function logEntry(body) {
   }
   save(db)
 
-  return { ok: true, ...buildReply(body, time, s, learned, db, now, weatherApi), status: s.status,
+  return { ok: true, ...buildReply(body, time, s, learned, db, now, weatherApi, saved), status: s.status,
     learned: learned.learn ? learned.summary : null }
 }
 
-function buildReply(body, time, s, L, db, now, weatherApi) {
+function buildReply(body, time, s, L, db, now, weatherApi, saved) {
   const next = s.doseAllowedNow ? 'A dose is allowed now.' : `Your next dose is allowed at ${clock(new Date(s.nextDoseAt))}.`
   let message, warning = null
 
@@ -201,10 +203,11 @@ function buildReply(body, time, s, L, db, now, weatherApi) {
     }
     if (Number(body.score) >= 9) warning = 'If pain is severe, new, or comes with other symptoms, contact your care team or call 811.'
   } else if (body.type === 'dose') {
-    // check the dose just saved against the as-needed doses before it
+    // check the dose just saved against every other as-needed dose up to now
+    // (only the saved row is skipped, so two doses logged back to back are still caught)
     const t = new Date(time).getTime()
-    const before = db.tables.doses.filter((d) => !d.kind || d.kind === 'as-needed')
-      .map((d) => new Date(d.time).getTime()).filter((x) => x < t - 1000).sort((a, b) => a - b)
+    const before = db.tables.doses.filter((d) => d !== saved && (!d.kind || d.kind === 'as-needed'))
+      .map((d) => new Date(d.time).getTime()).filter((x) => x <= t).sort((a, b) => a - b)
     const last = before.at(-1) ?? null
     const tooEarly = last !== null && t - last < s.patient.minIntervalH * H
     const overMax = s.mgUsed24h > s.mgMax24h
