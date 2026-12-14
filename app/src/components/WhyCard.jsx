@@ -13,7 +13,9 @@ export default function WhyCard({ why, before }) {
     <div className="why">
       <h3 className="section-label">Why this prediction</h3>
       <p className="why-sub muted small">
-        Compared with an average dose, your pain is likely back…
+        What causes your pain to come back… (your last dose, compared with an average one)
+      </p>
+      <p className="why-keys small muted">
         <span className="why-key">
           <span className="why-bar why-sooner" /> sooner
         </span>
@@ -29,7 +31,7 @@ export default function WhyCard({ why, before }) {
           const changed = before && was !== w.minutes
           return (
             <li key={w.label} className={`why-row ${changed ? 'is-new' : ''}`}>
-              <span className="why-label">{w.label}</span>
+              <WhyLabel label={w.label} />
               <span className="why-track" aria-hidden="true">
                 <span
                   className={`why-bar ${sooner ? 'why-sooner' : 'why-later'}`}
@@ -38,7 +40,7 @@ export default function WhyCard({ why, before }) {
                 <span className="why-zero" />
               </span>
               <span className="why-value">
-                {Math.abs(w.minutes)} min {sooner ? 'sooner' : 'later'}
+                {w.minutes === 0 ? 'no effect' : `${Math.abs(w.minutes)} min ${sooner ? 'sooner' : 'later'}`}
                 {changed && was !== undefined && <span className="why-was"> (was {Math.abs(was)})</span>}
               </span>
             </li>
@@ -46,5 +48,17 @@ export default function WhyCard({ why, before }) {
         })}
       </ul>
     </div>
+  )
+}
+
+// "Pain level: it was 9/10 when you took it" -> bold category, plain detail underneath.
+function WhyLabel({ label }) {
+  const i = label.indexOf(': ')
+  if (i < 0) return <span className="why-label">{label}</span>
+  return (
+    <span className="why-label">
+      <strong>{label.slice(0, i)}</strong>
+      <span className="why-detail">{label.slice(i + 2)}</span>
+    </span>
   )
 }

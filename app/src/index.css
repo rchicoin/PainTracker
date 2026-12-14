@@ -445,7 +445,8 @@ main { padding-bottom: 96px; }
 .why-bar { position: absolute; top: 0; height: 10px; border-radius: 3px; }
 .why-sooner { background: #c0504d; }
 .why-later { background: var(--good); }
-.why-key { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; white-space: nowrap; }
+.why-keys { margin: -4px 0 8px; }
+.why-key { display: inline-flex; align-items: center; gap: 4px; margin-right: 12px; white-space: nowrap; }
 .why-key .why-bar { position: static; display: inline-block; width: 14px; height: 8px; }
 .why-value { white-space: nowrap; font-weight: 600; font-size: 0.8rem; text-align: right; min-width: 92px; }
 .why-was { font-weight: 400; color: var(--accent); }
@@ -467,3 +468,7 @@ main { padding-bottom: 96px; }
 .name-form .btn-small { margin-left: 0; }
 .name-input { width: 170px; margin: 0; }
 .name-question { flex-basis: 100%; font-size: 1.1rem; font-weight: 700; margin-bottom: 2px; }
+
+/* Why card: bold factor name with a plain-language detail underneath */
+.why-label strong { display: block; font-weight: 700; }
+.why-detail { display: block; color: var(--muted); font-size: 0.8rem; }

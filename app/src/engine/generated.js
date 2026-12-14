@@ -299,25 +299,26 @@ function explainPrediction(weights, f, offsetHours, doseTime) {
   }, 0);
   const ago = (h) => (h >= 12 ? "12+ h" : h < 1 ? `${Math.round(h * 60)} min` : `${round(h, 1)} h`);
   const hour = localHour(doseTime);
-  const timeLabel = hour >= 6 && hour < 12 ? "Morning (6 AM–12 PM)" : hour >= 12 && hour < 18 ? "Afternoon (12–6 PM)"
-    : hour >= 18 && hour < 22 ? "Evening (6–10 PM)" : "Night (10 PM–6 AM)";
+  // Plain-language labels, each describing the last dose (shown under "What causes your pain to come back…").
+  const timeLabel = "Time of day: you took it in the " + (hour >= 6 && hour < 12 ? "morning (6 AM–12 PM)"
+    : hour >= 12 && hour < 18 ? "afternoon (12–6 PM)" : hour >= 18 && hour < 22 ? "evening (6–10 PM)" : "night (10 PM–6 AM)");
   const groups = [
     [timeLabel, ["hour_sin", "hour_cos", "evening"]],
-    [isNum(f.pain_at_dose) ? `Pain was ${f.pain_at_dose}/10 at your dose` : null, ["pain_at_dose"]],
-    [f.walk_km_prev_3h > 0 ? `Walked ${round(f.walk_km_prev_3h, 1)} km before the dose` : "No walk before the dose",
-      ["walk_km_prev_3h", "walk_min_prev_3h", "steps_prev_3h"]],
-    [f.physio_next_2h ? "Physio soon after your dose" : null, ["physio_next_2h"]],
-    [isNum(f.hours_since_meal) ? `Ate ${ago(f.hours_since_meal)} before the dose` : null, ["hours_since_meal"]],
-    [isNum(f.hours_since_scheduled_med) ? `Daily medicine ${ago(f.hours_since_scheduled_med)} before` : null,
+    [isNum(f.pain_at_dose) ? `Pain level: it was ${f.pain_at_dose}/10 when you took it` : null, ["pain_at_dose"]],
+    [f.walk_km_prev_3h > 0 ? `Activity: you walked ${round(f.walk_km_prev_3h, 1)} km in the 3 h before`
+      : "Activity: no walk in the 3 h before", ["walk_km_prev_3h", "walk_min_prev_3h", "steps_prev_3h"]],
+    [f.physio_next_2h ? "Physio: an appointment within 2 h after it" : null, ["physio_next_2h"]],
+    [isNum(f.hours_since_meal) ? `Food: your last meal was ${ago(f.hours_since_meal)} before` : null, ["hours_since_meal"]],
+    [isNum(f.hours_since_scheduled_med) ? `Daily medicine: taken ${ago(f.hours_since_scheduled_med)} before` : null,
       ["hours_since_scheduled_med"]],
-    ["Weather (pressure, rain, temperature)", ["pressure_change_6h", "temp_c", "precip_mm"]],
+    ["Weather: air pressure, rain and temperature", ["pressure_change_6h", "temp_c", "precip_mm"]],
   ];
   const items = groups.filter(([label]) => label)
     .map(([label, names]) => ({ label, minutes: Math.round(effect(names) * 60) }))
     .filter((x) => Math.abs(x.minutes) >= 3)
     .sort((a, b) => Math.abs(b.minutes) - Math.abs(a.minutes))
     .slice(0, 4);
-  items.push({ label: "Your personal pattern", minutes: Math.round((isNum(offsetHours) ? Number(offsetHours) : 0) * 60) });
+  items.push({ label: "Your personal pattern: learned from your past doses", minutes: Math.round((isNum(offsetHours) ? Number(offsetHours) : 0) * 60) });
   return items;
 }
 
