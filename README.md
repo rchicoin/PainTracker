@@ -29,7 +29,7 @@ Pain is individual and changes hour to hour. Prescriptions for “as needed” (
 - 💡 **Your patterns:** e.g. "Walks over 1 km raise your pain about 2 points within 2 hours"
 - 🔔 **Heads-ups in the app:** pain likely back soon, daily max reached, physio coming up
 - 📈 **Live updates:** after every log, the dashboard refreshes and highlights what changed (new chart point, updated prediction, new heads-ups)
-- 🧠 **Learns from you:** e.g. "Learned from 71 of your doses. Your pain returns about 14 min later than average."
+- 🧠 **Learns from you:** when you log pain above your goal after a dose, it compares the real relief time with its prediction and adjusts your personal offset, e.g. "PainTracker learned from your last dose: relief lasted 3.0 h (predicted 2.8 h)."
 - 🕒 **Demo clock (for demos only):** skip ahead +30 min / +1 h to show learning without waiting hours; always labelled "Demo time" while active
 
 PainTracker **never suggests anything outside your prescription**. Predictions only change *when* you get a heads-up. The dose interval and 24 h maximum are checked on every dose, and warns if a dose is too early.

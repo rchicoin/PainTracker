@@ -7,7 +7,6 @@ import MyStatus from './components/MyStatus.jsx'
 import PainForm from './components/PainForm.jsx'
 import QuickActions from './components/QuickActions.jsx'
 import Reply from './components/Reply.jsx'
-import LearningCard from './components/LearningCard.jsx'
 import WalkTracker from './components/WalkTracker.jsx'
 import { useWalkTracker } from './useWalkTracker.js'
 
@@ -150,7 +149,6 @@ export default function App() {
             <div>
               <QuickActions onLog={handleLog} busy={busy} dash={dash} />
               <WalkTracker tracker={walkTracker} />
-              {dash && <LearningCard model={dash.model} />}
               {dash && <MedicationCard patient={dash.patient} busy={busy} onSave={handlePrescription} />}
             </div>
           </div>
