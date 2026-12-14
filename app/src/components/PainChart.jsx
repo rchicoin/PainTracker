@@ -35,14 +35,37 @@ export default function PainChart({ now, chart, doses, walks, goal, prev, foreca
   const newPoints = prev ? points.filter((p) => !oldTimes.has(p.time)) : []
   const oldDoses = new Set(prev?.doses ?? [])
 
+  // Hover: whichever line is closer to the pointer. Pain snaps to the nearest score you logged;
+  // the expected-pain line is read anywhere along its curve (it's a forecast, not logged points).
   function onMove(e) {
     const box = e.currentTarget.getBoundingClientRect()
-    const pct = ((e.clientX - box.left) / box.width) * 100
+    const px = e.clientX - box.left
+    const py = e.clientY - box.top
+    const dist = (pctX, pctY) => Math.hypot((pctX / 100) * box.width - px, (pctY / 100) * box.height - py)
     let best = null
     for (const p of points) {
-      if (!best || Math.abs(x(p.time) - pct) < Math.abs(x(best.time) - pct)) best = p
+      const d = dist(x(p.time), y(p.score))
+      if (!best || d < best.d) best = { kind: 'pain', time: p.time, score: p.score, d }
+    }
+    const f = forecastAt(start + (px / box.width) * (end - start))
+    if (f) {
+      const d = dist(x(f.time), y(f.score))
+      if (!best || d < best.d) best = { kind: 'forecast', ...f, d }
     }
     setHover(best)
+  }
+
+  // Expected pain at time t (straight lines between the forecast points), or null outside it.
+  function forecastAt(t) {
+    for (let i = 1; i < forecast.length; i++) {
+      const a = forecast[i - 1], b = forecast[i]
+      const ta = new Date(a.time).getTime(), tb = new Date(b.time).getTime()
+      if (t >= ta && t <= tb && t <= end) {
+        const k = tb > ta ? (t - ta) / (tb - ta) : 0
+        return { time: new Date(t).toISOString(), score: a.score + k * (b.score - a.score) }
+      }
+    }
+    return null
   }
 
   return (
@@ -106,12 +129,19 @@ export default function PainChart({ now, chart, doses, walks, goal, prev, foreca
 
         {hover && (
           <>
-            <span className="chart-dot" style={{ left: `${x(hover.time)}%`, top: `${y(hover.score)}%` }} />
+            <span
+              className={`chart-dot ${hover.kind === 'forecast' ? 'chart-dot-forecast' : ''}`}
+              style={{ left: `${x(hover.time)}%`, top: `${y(hover.score)}%` }}
+            />
             <div
-              className="chart-tip"
-              style={{ left: `${Math.min(Math.max(x(hover.time), 15), 85)}%` }}
+              className={`chart-tip ${hover.kind === 'forecast' ? 'chart-tip-forecast' : ''}`}
+              style={{ left: `${Math.min(Math.max(x(hover.time), 22), 78)}%` }}
             >
-              <strong>{hover.score}/10</strong> at {formatTime(hover.time)}
+              {hover.kind === 'forecast' ? (
+                <>Expected pain <strong>~{Math.round(hover.score)}/10</strong> around {formatTime(hover.time)}</>
+              ) : (
+                <>Your pain <strong>{hover.score}/10</strong> at {formatTime(hover.time)}</>
+              )}
             </div>
           </>
         )}
@@ -160,7 +190,7 @@ function ChartGuide({ goal }) {
         <strong>Reading it:</strong> the chart covers the last 24 hours, oldest on the left. After a dose, pain usually
         drops below the goal line, then climbs back up as the dose wears off. That gap between a dose and pain
         rising above the goal is your <em>relief time</em>, which PainTracker learns to predict. Touch or hover over
-        the line to see an exact score and time.
+        either line to see its score and time; the label says whether it's your pain or expected pain.
       </p>
     </details>
   )

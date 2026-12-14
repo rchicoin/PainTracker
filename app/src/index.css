@@ -180,14 +180,20 @@ button:disabled { opacity: 0.55; cursor: default; }
   position: absolute;
   top: -30px;
   transform: translateX(-50%);
-  background: var(--text);
-  color: #fff;
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--pain);
+  box-shadow: 0 2px 8px rgba(52, 17, 79, 0.15);
   font-size: 0.75rem;
   padding: 3px 8px;
   border-radius: 4px;
   white-space: nowrap;
   pointer-events: none;
+  z-index: 2;
 }
+.chart-tip-forecast { border-left: 4px dashed var(--forecast); }
+.chart-dot-forecast { background: #fff; border: 3px solid var(--forecast); }
 .chart-axis {
   display: flex;
   justify-content: space-between;
