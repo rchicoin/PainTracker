@@ -112,9 +112,9 @@ function tiles(d) {
   return [
     {
       key: 'pain',
-      title: 'Pain now',
+      title: 'Last pain log',
       value: d.painNow ? `${d.painNow.score}/10` : '—',
-      detail: d.painNow ? `logged ${formatTime(d.painNow.at)}` : null,
+      detail: null,
     },
     {
       key: 'next',
