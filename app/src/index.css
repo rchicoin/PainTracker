@@ -65,12 +65,13 @@ button:disabled { opacity: 0.55; cursor: default; }
 .demo-clock {
   background: var(--card);
   border: 1px solid var(--border);
+  border-left: 5px solid var(--accent-mid);
   border-radius: 8px;
   padding: 12px 18px;
   margin: 0 0 14px;
   font-size: 0.9rem;
 }
-.demo-clock.is-active { background: #fff3d6; border: 2px solid var(--warn); color: var(--warn); }
+.demo-clock.is-active { background: #fff3d6; border: 2px solid var(--warn); border-left-width: 5px; color: var(--warn); }
 .demo-clock-label { cursor: pointer; list-style: none; display: block; }
 .demo-clock-label::-webkit-details-marker { display: none; }
 .demo-clock-label::before { content: '▸'; color: var(--accent-mid); transition: transform 0.15s; display: inline-block; margin-right: 8px; }
@@ -94,6 +95,7 @@ button:disabled { opacity: 0.55; cursor: default; }
 .card {
   background: var(--card);
   border: 1px solid var(--border);
+  border-left: 5px solid var(--accent-mid); /* purple edge on every module (the status card uses it for its state) */
   border-radius: 8px;
   padding: 16px 18px;
   margin-bottom: 14px;
