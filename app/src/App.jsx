@@ -143,12 +143,15 @@ export default function App() {
               onEditMedication={() => setMedEditRequest((n) => n + 1)} />
           )}</div>
 
+          {/* Two even columns on wider screens (one column on phones); both end at the same line. */}
           <div className="two-col-wide">
-            <PainForm onLog={handleLog} busy={busy} />
-            <div>
+            <div className="col">
+              <PainForm onLog={handleLog} busy={busy} />
+              {dash && <MedicationCard patient={dash.patient} busy={busy} onSave={handlePrescription} editRequest={medEditRequest} />}
+            </div>
+            <div className="col">
               <QuickActions onLog={handleLog} busy={busy} dash={dash} />
               <WalkTracker tracker={walkTracker} />
-              {dash && <MedicationCard patient={dash.patient} busy={busy} onSave={handlePrescription} editRequest={medEditRequest} />}
             </div>
           </div>
 

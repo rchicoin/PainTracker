@@ -37,7 +37,7 @@ export default function MedicationCard({ patient, busy, onSave, editRequest = 0 
   }
 
   return (
-    <section className="card scroll-anchor" ref={cardRef}>
+    <section className="card scroll-anchor med-card" ref={cardRef}>
       <h3 className="section-label">My medication</h3>
 
       {!form && (

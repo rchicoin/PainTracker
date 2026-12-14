@@ -301,12 +301,22 @@ button:disabled { opacity: 0.55; cursor: default; }
 .link-btn { border: none; background: none; padding: 0; color: inherit; text-decoration: underline; font-weight: 600; }
 
 /* ---------- Footer ---------- */
-.safety { text-align: center; font-size: 0.9rem; margin: 6px 8px 16px; }
+.safety { text-align: center; font-size: 0.9rem; margin: 0 8px 16px; }
+
+/* Phones: one column, with My medication last (after quick log and walks) */
+@media (max-width: 639px) {
+  .two-col-wide { display: flex; flex-direction: column; }
+  .col { display: contents; }
+  .med-card { order: 1; }
+}
 
 /* ---------- Wider screens ---------- */
 @media (min-width: 640px) {
   .two-col { grid-template-columns: 1fr 1fr; }
-  .two-col-wide { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .two-col-wide { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+  /* each column stacks its cards; the last card stretches so both columns end at the same line */
+  .col { display: flex; flex-direction: column; }
+  .col > :last-child { flex: 1; }
   .chart-plot { height: 150px; }
 }
 
