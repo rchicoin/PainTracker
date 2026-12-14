@@ -18,7 +18,7 @@
   --dose: #c06ee8;         /* dose lines (light orchid purple) */
   --goal-line: #c0392b;    /* comfort goal (red, dashed) */
   --walk: #1e3a6e;         /* walk ticks (navy) */
-  --zone: #e8dcf8;         /* above-goal zone (pale lavender) */
+  --zone: #faf7fe;         /* above-goal zone (very light lavender, lighter than any other lavender) */
   --good: #1d6fb8;         /* positive: dose allowed, pain back later (blue; pairs with red for colour-blind viewers) */
   --good-soft: #e3eefa;
   --wait: var(--accent);
