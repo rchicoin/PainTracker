@@ -9,7 +9,7 @@ PainTracker is a patient web app that learns your personal pain pattern. It show
 
 | Your dashboard | Why this prediction | Log in a tap | Live updates |
 |---|---|---|---|
-| <img src="docs/screenshots/dashboard.png" width="200" alt="Dashboard: next dose, pain likely back, mg used of the daily max, and what causes pain to come back"> | <img src="docs/screenshots/why-card.png" width="200" alt="Why card: weather 24 min sooner, time of day 10 min later, no walk 7 min later; chart with the hour axis and the red forecast after now"> | <img src="docs/screenshots/logging.png" width="200" alt="Pain slider, quick log buttons, auto walk tracking"> | <img src="docs/screenshots/live-update.png" width="200" alt="After logging pain 8, the changed tiles are highlighted with their old values and PainTracker reports what it learned from the last dose"> |
+| <img src="docs/screenshots/dashboard-v2.png" width="200" alt="Dashboard: next dose, pain likely back, mg used of the daily max, and what causes pain to come back"> | <img src="docs/screenshots/why-card-v2.png" width="200" alt="Why card: weather 24 min sooner, time of day 10 min later, no walk 7 min later; chart with the hour axis and the red forecast after now"> | <img src="docs/screenshots/logging-v2.png" width="200" alt="Pain slider, quick log buttons, auto walk tracking"> | <img src="docs/screenshots/live-update-v2.png" width="200" alt="After logging pain 8, the changed tiles are highlighted with their old values and PainTracker reports what it learned from the last dose"> |
 
 ---
 
