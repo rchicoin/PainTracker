@@ -318,7 +318,7 @@ function explainPrediction(weights, f, offsetHours, doseTime) {
     .filter((x) => Math.abs(x.minutes) >= 3)
     .sort((a, b) => Math.abs(b.minutes) - Math.abs(a.minutes))
     .slice(0, 4);
-  items.push({ label: "Your pattern", minutes: Math.round((isNum(offsetHours) ? Number(offsetHours) : 0) * 60) });
+  // (The personal offset is not listed here: it is a learned correction, not a cause.)
   return items;
 }
 
