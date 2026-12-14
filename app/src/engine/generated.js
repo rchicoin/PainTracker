@@ -228,7 +228,8 @@ function checkRulesAndPredict({ patientId, now, weights, prescription, doses, pa
 
   // ---------- R5: forecast line (last dose -> relief -> pain likely back) ----------
   // A simple shape around the model's prediction: pain at the dose, lowest ~45 min later (goal - 1),
-  // still at the goal 30 min before "pain likely back", then just above the goal. Only for a dose in the last 24 h.
+  // still at the goal 30 min before "pain likely back", just above the goal at that time, then back up to the
+  // pain level at the dose 1 h later (so the line ends where the dose started). Only for a dose in the last 24 h.
   let forecast = [];
   if (prediction && NOW - lastDoseAt <= 24 * H) {
     const t0 = lastDoseAt, t1 = new Date(prediction.painLikelyBackAt).getTime();
@@ -241,6 +242,7 @@ function checkRulesAndPredict({ patientId, now, weights, prescription, doses, pa
       { time: at(lowAt), score: Math.max(0, goal - 1) },
       ...(goalAt > lowAt ? [{ time: at(goalAt), score: goal }] : []),
       { time: at(t1), score: Math.min(10, goal + 1) },
+      { time: at(t1 + H), score: Math.min(10, Math.max(goal + 1, atDose)) },
     ];
   }
 

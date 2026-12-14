@@ -30,9 +30,9 @@ export default function PainChart({ now, chart, doses, walks, goal, prev, foreca
 
   const nowMs = new Date(now).getTime()
   const start = nowMs - H24
-  // If the forecast reaches past now, stretch the chart so its end is visible.
+  // If the forecast reaches past now, show the next 6 h too, so expected pain has room on the right.
   const forecastEnd = forecast.length ? new Date(forecast.at(-1).time).getTime() : nowMs
-  const end = Math.min(Math.max(nowMs, forecastEnd), nowMs + MAX_AHEAD)
+  const end = forecastEnd > nowMs ? nowMs + MAX_AHEAD : nowMs
   const x = (iso) => ((new Date(iso).getTime() - start) / (end - start)) * 100
   const ahead = end > nowMs
   const ticks = hourTicks(start, end, nowMs)
@@ -116,8 +116,11 @@ export default function PainChart({ now, chart, doses, walks, goal, prev, foreca
           {/* pain */}
           <polyline points={line} className="c-pain" />
           {/* R5: expected pain after the last dose (old one faint, after a change) */}
-          {oldForecastLine && <polyline points={oldForecastLine} className="c-forecast c-forecast-old" />}
-          {forecast.length > 1 && <polyline points={forecastLine} className="c-forecast" />}
+          <clipPath id="chart-area"><rect x="0" y="0" width="100" height="100" /></clipPath>
+          <g clipPath="url(#chart-area)">
+            {oldForecastLine && <polyline points={oldForecastLine} className="c-forecast c-forecast-old" />}
+            {forecast.length > 1 && <polyline points={forecastLine} className="c-forecast" />}
+          </g>
           {/* now marker, when the chart reaches into the future */}
           {ahead && <line x1={x(now)} x2={x(now)} y1="0" y2="100" className="c-now" />}
           {/* walks */}
@@ -170,10 +173,17 @@ export default function PainChart({ now, chart, doses, walks, goal, prev, foreca
         ))}
         <span className="axis-tick axis-now" style={{ left: `${x(now)}%` }}>now</span>
       </div>
-      {ahead && (
+      {ahead ? (
         <p className="chart-forecast-note muted small">
-          Dashed line after “now” = expected pain after your last dose (a forecast, not a measurement).
+          Dashed red line after “now” = expected pain after your last dose (a forecast, not a measurement).
         </p>
+      ) : (
+        forecast.length > 1 && (
+          <p className="chart-forecast-note muted small">
+            Your last dose has worn off, so there’s no forecast ahead right now. Log a dose to see your expected pain
+            for the next few hours.
+          </p>
+        )
       )}
       <ChartGuide goal={goal} />
     </div>
